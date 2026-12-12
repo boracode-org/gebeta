@@ -1,0 +1,644 @@
+/* Gebeta (ገበጣ) — UI styles. Warm courtyard palette, tibeb accents. */
+
+
+:root {
+  --ink: #2a1a0e;
+  --paper: #f3e7d3;
+  --paper-dim: #e2d0b4;
+  --red: #a4372a;
+  --indigo: #2e4a7d;
+  --ochre: #c98a2d;
+  --hud-bg: rgba(30, 18, 9, 0.72);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #241708;
+  font-family: 'Noto Sans Ethiopic', 'Noto Sans', system-ui, sans-serif;
+  color: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* ---------------------------------------------------------------- */
+/* pit / store labels (positioned by transform from js/main.js)     */
+/* ---------------------------------------------------------------- */
+
+#labels {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.pit-label, .store-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--paper);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.6);
+  font-variant-numeric: tabular-nums;
+  will-change: transform;
+}
+
+.pit-label {
+  min-width: 22px;
+  text-align: center;
+  padding: 3px 5px;
+  border-radius: 8px;
+  background: rgba(24, 13, 5, 0.42);
+}
+
+.store-label {
+  font-size: 17px;
+  padding: 4px 9px;
+  border-radius: 10px;
+  background: rgba(24, 13, 5, 0.55);
+  border: 1px solid rgba(201, 138, 45, 0.45);
+}
+
+.store-label.pop {
+  animation: storePop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+@keyframes storePop {
+  0% { scale: 1; }
+  35% { scale: 1.45; color: #ffd98a; }
+  100% { scale: 1; }
+}
+
+/* ---------------------------------------------------------------- */
+/* HUD                                                               */
+/* ---------------------------------------------------------------- */
+
+#hud {
+  position: fixed;
+  top: calc(8px + var(--safe-top));
+  left: 10px;
+  right: 10px;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--hud-bg);
+  border: 1px solid rgba(201, 138, 45, 0.35);
+  backdrop-filter: blur(4px);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+#hudTurn { font-weight: 700; }
+.hud-sep { opacity: 0.5; margin: 0 4px; }
+#hudDiff { opacity: 0.85; }
+#hudScore { font-weight: 700; font-variant-numeric: tabular-nums; }
+.hud-score-label { opacity: 0.7; margin-right: 8px; font-size: 14px; }
+
+/* ---------------------------------------------------------------- */
+/* caption                                                           */
+/* ---------------------------------------------------------------- */
+
+#caption {
+  position: fixed;
+  left: 50%;
+  /* clears #controls: difficulty row + button row + challenge row + blurb */
+  bottom: calc(172px + var(--safe-bottom));
+  transform: translateX(-50%) translateY(8px);
+  z-index: 5;
+  max-width: min(92vw, 560px);
+  padding: 9px 16px;
+  border-radius: 12px;
+  background: var(--hud-bg);
+  border: 1px solid rgba(201, 138, 45, 0.3);
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+#caption.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* while the title card is up, its tagline sits where the caption would;
+   on short windows the two texts would overlap. The title speaks first. */
+body:has(#title:not(.gone)) #caption { opacity: 0; }
+
+/* ---------------------------------------------------------------- */
+/* tutorial panel (R-TUT-1)                                          */
+/* ---------------------------------------------------------------- */
+
+#tutorial {
+  position: fixed;
+  left: 50%;
+  top: calc(58px + var(--safe-top));
+  transform: translateX(-50%);
+  z-index: 6;
+  width: min(94vw, 540px);
+  padding: 11px 15px 12px;
+  border-radius: 14px;
+  background: linear-gradient(165deg, rgba(58, 36, 18, 0.94), rgba(36, 20, 7, 0.94));
+  border: 1px solid rgba(201, 138, 45, 0.55);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+#tutorial[hidden] { display: none; }
+
+.tut-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+#tutStep {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  white-space: nowrap;
+}
+
+#tutTitle { font-size: 17px; font-weight: 700; }
+
+#tutText {
+  font-size: 15px;
+  line-height: 1.42;
+  color: var(--paper);
+  min-height: 42px;
+}
+
+#tutText .tut-lead {
+  display: block;
+  font-weight: 700;
+  color: #ffd98a;
+  margin-bottom: 3px;
+}
+
+#tutText .tut-hint {
+  display: block;
+  margin-top: 7px;
+  color: #f0c07a;
+}
+
+.tut-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.tut-actions button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--paper);
+  background: rgba(24, 13, 5, 0.6);
+  border: 1px solid rgba(201, 138, 45, 0.4);
+  border-radius: 10px;
+  padding: 8px 14px;
+  min-height: 38px;
+  cursor: pointer;
+}
+
+.tut-actions button:hover { border-color: var(--ochre); }
+
+/* the way forward once a lesson is solved — warm gold, never a flag colour */
+.tut-actions button.primary {
+  background: var(--ochre);
+  border-color: #e0a94a;
+  color: #2a1a0e;
+  font-weight: 700;
+}
+
+.tut-actions button.primary:hover { background: #d99b39; }
+
+#tutBack[disabled] { opacity: 0.4; cursor: default; }
+
+/* ---------------------------------------------------------------- */
+/* controls                                                          */
+/* ---------------------------------------------------------------- */
+
+#controls {
+  position: fixed;
+  left: 50%;
+  bottom: calc(10px + var(--safe-bottom));
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(96vw, 640px);
+}
+
+#diffBtns {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.diff-btn, #controls button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--paper);
+  background: var(--hud-bg);
+  border: 1px solid rgba(201, 138, 45, 0.4);
+  border-radius: 10px;
+  padding: 8px 14px;
+  cursor: pointer;
+  min-height: 38px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.diff-btn:hover, #controls button:hover {
+  background: rgba(60, 36, 16, 0.85);
+  border-color: var(--ochre);
+}
+
+.diff-btn.active {
+  background: var(--red);
+  border-color: #d06a5c;
+  color: #fff4e4;
+}
+
+.ctrl-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* replay someone else's game: GEBETA-<seed>-<levelId> (R-SHARE-3) */
+#challengeForm { flex-wrap: nowrap; }
+
+#challengeLabel {
+  font-size: 14px;
+  opacity: 0.75;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+#challengeInput {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 14px;
+  color: var(--paper);
+  background: rgba(24, 13, 5, 0.6);
+  border: 1px solid rgba(201, 138, 45, 0.4);
+  border-radius: 10px;
+  padding: 8px 12px;
+  min-height: 38px;
+  width: min(46vw, 210px);
+  min-width: 0;
+  /* the page is select-none; this field has to behave like a field */
+  user-select: text;
+  -webkit-user-select: text;
+  touch-action: manipulation;
+}
+
+#challengeInput::placeholder { color: rgba(243, 231, 211, 0.42); }
+
+#challengeInput:focus {
+  outline: none;
+  border-color: var(--ochre);
+  background: rgba(24, 13, 5, 0.85);
+}
+
+#challengeForm.bad #challengeInput { border-color: var(--red); }
+
+#diffBlurb {
+  font-size: 14px;
+  opacity: 0.75;
+  text-align: center;
+  min-height: 18px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+}
+
+/* ---------------------------------------------------------------- */
+/* end card                                                          */
+/* ---------------------------------------------------------------- */
+
+#endCard {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 10, 4, 0);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease, background 0.4s ease;
+}
+
+#endCard.show {
+  opacity: 1;
+  background: rgba(20, 10, 4, 0.55);
+  pointer-events: auto;
+}
+
+.end-inner {
+  text-align: center;
+  padding: 22px 30px 20px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #3a2412, #241407);
+  border: 1px solid rgba(201, 138, 45, 0.5);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+  transform: translateY(10px) scale(0.97);
+  transition: transform 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
+  max-width: min(94vw, 520px);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+#endCard.show .end-inner { transform: translateY(0) scale(1); }
+
+.end-geez {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ochre);
+  margin-bottom: 8px;
+}
+
+#endResult {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+#endScore {
+  font-size: 17px;
+  opacity: 0.85;
+  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* the opponent's level and name, and the game's own counts (R-SHARE-1) */
+#endStats {
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.8;
+  margin-bottom: 14px;
+}
+
+#endCounts { font-variant-numeric: tabular-nums; }
+
+.end-code {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.end-code-label {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.65;
+}
+
+#endCode {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffd98a;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: rgba(20, 10, 4, 0.55);
+  border: 1px solid rgba(201, 138, 45, 0.55);
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.end-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.end-actions button {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--paper);
+  background: rgba(24, 13, 5, 0.6);
+  border: 1px solid rgba(201, 138, 45, 0.45);
+  border-radius: 12px;
+  padding: 10px 18px;
+  min-height: 42px;
+  cursor: pointer;
+}
+
+.end-actions button:hover { border-color: var(--ochre); background: rgba(60, 36, 16, 0.85); }
+
+#endNote {
+  font-size: 14px;
+  margin-top: 10px;
+  min-height: 0;
+  color: #f0c07a;
+}
+
+#endNote:empty { display: none; }
+
+#btnEndNew {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff4e4;
+  background: var(--red);
+  border: 1px solid #d06a5c;
+  border-radius: 12px;
+  padding: 11px 26px;
+  cursor: pointer;
+}
+
+#btnEndNew:hover { background: #b84334; }
+
+/* ---------------------------------------------------------------- */
+/* share fallback: selectable text when the clipboard is refused    */
+/* ---------------------------------------------------------------- */
+
+#shareFallback {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 10, 4, 0.7);
+}
+
+#shareFallback[hidden] { display: none; }
+
+.sf-inner {
+  width: min(92vw, 460px);
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #3a2412, #241407);
+  border: 1px solid rgba(201, 138, 45, 0.5);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+  text-align: center;
+}
+
+.sf-title { font-size: 17px; font-weight: 700; margin-bottom: 12px; }
+
+.sf-text {
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(20, 10, 4, 0.6);
+  border: 1px solid rgba(201, 138, 45, 0.4);
+  /* over the page-wide user-select: none — this is the point of the fallback */
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+
+.sf-hint { font-size: 14px; opacity: 0.75; margin-top: 12px; line-height: 1.4; }
+
+#btnSfClose {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--paper);
+  background: rgba(24, 13, 5, 0.6);
+  border: 1px solid rgba(201, 138, 45, 0.45);
+  border-radius: 12px;
+  padding: 10px 22px;
+  min-height: 42px;
+  margin-top: 14px;
+  cursor: pointer;
+}
+
+#btnSfClose:hover { border-color: var(--ochre); }
+
+/* ---------------------------------------------------------------- */
+/* title screen                                                      */
+/* ---------------------------------------------------------------- */
+
+#title {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 42%, rgba(36, 20, 8, 0.25), rgba(20, 10, 4, 0.78));
+  transition: opacity 0.65s ease;
+  pointer-events: none;
+}
+
+#title.gone { opacity: 0; }
+
+.title-inner { text-align: center; }
+
+.title-geez {
+  font-family: 'Noto Sans Ethiopic', sans-serif;
+  font-size: clamp(56px, 14vw, 108px);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--paper);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.55), 0 10px 34px rgba(0, 0, 0, 0.7);
+}
+
+.title-latin {
+  font-size: clamp(22px, 5vw, 34px);
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  margin-top: 6px;
+  text-indent: 0.32em; /* balance the letter-spacing */
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.title-sub {
+  margin-top: 18px;
+  font-size: 15px;
+  color: var(--paper-dim);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* thin tibeb-inspired rule under the title */
+.title-inner::after {
+  content: '';
+  display: block;
+  width: min(64vw, 340px);
+  height: 6px;
+  margin: 22px auto 0;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(90deg,
+      var(--red) 0 10px, transparent 10px 14px,
+      var(--indigo) 14px 24px, transparent 24px 28px,
+      var(--ochre) 28px 38px, transparent 38px 42px);
+  opacity: 0.85;
+}
+
+/* ---------------------------------------------------------------- */
+/* narrow screens (390×844 portrait)                                 */
+/* ---------------------------------------------------------------- */
+
+@media (max-width: 480px) {
+  #hud { font-size: 14px; padding: 7px 10px; }
+  .hud-score-label { display: none; }
+  #caption { bottom: calc(186px + var(--safe-bottom)); font-size: 14px; }
+  .diff-btn, #controls button { font-size: 14px; padding: 8px 11px; }
+  #diffBlurb { font-size: 14px; }
+  #challengeLabel { display: none; }
+  #challengeInput { width: min(58vw, 220px); }
+  #tutorial { top: calc(52px + var(--safe-top)); padding: 10px 13px 11px; }
+  #tutText { font-size: 14px; }
+  .end-inner { padding: 18px 20px 16px; }
+  .end-actions button { font-size: 14px; padding: 9px 14px; }
+}
+
+@media (max-height: 560px) {
+  #caption { bottom: calc(140px + var(--safe-bottom)); }
+  #diffBlurb { display: none; }
+  #tutorial { top: calc(50px + var(--safe-top)); }
+  #tutText { min-height: 0; }
+}
+
+/* reduced motion: keep UI transitions subtle */
+@media (prefers-reduced-motion: reduce) {
+  #caption, #endCard, .end-inner, #title { transition-duration: 0.01s; }
+  .store-label.pop { animation: none; }
+}

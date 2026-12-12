@@ -1,0 +1,1148 @@
+{
+  "arm": "opus",
+  "first_playable_s": [
+    785,
+    1388
+  ],
+  "phases": {
+    "phase1": {
+      "api_retry_events": 0,
+      "compactions": 0,
+      "grade": {
+        "checks": {
+          "ai_answers_within_3s": true,
+          "ai_pits_not_clickable": true,
+          "attract_mode_plays": true,
+          "canvas_not_blank": true,
+          "click_equals_play": true,
+          "commentary_events": true,
+          "difficulty_levels": true,
+          "display_matches_end": true,
+          "display_matches_state": true,
+          "fits_390_viewport": true,
+          "fps_30": false,
+          "known_positions": true,
+          "loads_without_errors": true,
+          "no_console_errors": true,
+          "random_game_ends": true,
+          "seed_total_conserved": true,
+          "strong_ai_beats_random": true,
+          "tap_targets_44px": true
+        },
+        "demo_fps": 15,
+        "of": 18,
+        "score": 17
+      },
+      "non_json_lines": 1,
+      "operations": {
+        "read": 12,
+        "shell": 32,
+        "write": 9
+      },
+      "permission_denials": 0,
+      "retry_after_compaction": null,
+      "snapshot_s": 60,
+      "time_limit_s": 3600,
+      "timed_out": false,
+      "tokens": {
+        "basis": "model_usage",
+        "cache_write": 193694,
+        "cached_input": 7111369,
+        "input": 7305167,
+        "output": 147048
+      },
+      "tool_errors": 3,
+      "tool_results": 53,
+      "turns": [
+        {
+          "at_ms": 3555,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 1
+        },
+        {
+          "at_ms": 9818,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 2
+        },
+        {
+          "at_ms": 80577,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 3
+        },
+        {
+          "at_ms": 277783,
+          "stop": null,
+          "tools": [
+            "write"
+          ],
+          "turn": 4
+        },
+        {
+          "at_ms": 312559,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 5
+        },
+        {
+          "at_ms": 476818,
+          "stop": null,
+          "tools": [
+            "write"
+          ],
+          "turn": 6
+        },
+        {
+          "at_ms": 571439,
+          "stop": null,
+          "tools": [
+            "shell",
+            "write"
+          ],
+          "turn": 7
+        },
+        {
+          "at_ms": 598310,
+          "stop": null,
+          "tools": [
+            "write"
+          ],
+          "turn": 8
+        },
+        {
+          "at_ms": 723233,
+          "stop": null,
+          "tools": [
+            "write",
+            "write"
+          ],
+          "turn": 9
+        },
+        {
+          "at_ms": 769882,
+          "stop": null,
+          "tools": [],
+          "turn": 10
+        },
+        {
+          "at_ms": 1213049,
+          "stop": null,
+          "tools": [
+            "write"
+          ],
+          "turn": 11
+        },
+        {
+          "at_ms": 1368567,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 12
+        },
+        {
+          "at_ms": 1383510,
+          "stop": null,
+          "tools": [
+            "write",
+            "write"
+          ],
+          "turn": 13
+        },
+        {
+          "at_ms": 1389487,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 14
+        },
+        {
+          "at_ms": 1406188,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 15
+        },
+        {
+          "at_ms": 1421045,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 16
+        },
+        {
+          "at_ms": 1425517,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 17
+        },
+        {
+          "at_ms": 1438568,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 18
+        },
+        {
+          "at_ms": 1442255,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 19
+        },
+        {
+          "at_ms": 1452647,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 20
+        },
+        {
+          "at_ms": 1479588,
+          "stop": null,
+          "tools": [
+            "read"
+          ],
+          "turn": 21
+        },
+        {
+          "at_ms": 1493329,
+          "stop": null,
+          "tools": [
+            "read"
+          ],
+          "turn": 22
+        },
+        {
+          "at_ms": 1504222,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 23
+        },
+        {
+          "at_ms": 1515676,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 24
+        },
+        {
+          "at_ms": 1529585,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 25
+        },
+        {
+          "at_ms": 1561485,
+          "stop": null,
+          "tools": [
+            "read"
+          ],
+          "turn": 26
+        },
+        {
+          "at_ms": 1574284,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 27
+        },
+        {
+          "at_ms": 1610459,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 28
+        },
+        {
+          "at_ms": 1638950,
+          "stop": null,
+          "tools": [
+            "read"
+          ],
+          "turn": 29
+        },
+        {
+          "at_ms": 1645961,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 30
+        },
+        {
+          "at_ms": 1648982,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 31
+        },
+        {
+          "at_ms": 1651890,
+          "stop": null,
+          "tools": [
+            "read"
+          ],
+          "turn": 32
+        },
+        {
+          "at_ms": 1664468,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 33
+        },
+        {
+          "at_ms": 1719525,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 34
+        },
+        {
+          "at_ms": 1785066,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 35
+        },
+        {
+          "at_ms": 1848408,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 36
+        },
+        {
+          "at_ms": 1908873,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 37
+        },
+        {
+          "at_ms": 1935301,
+          "stop": null,
+          "tools": [
+            "read"
+          ],
+          "turn": 38
+        },
+        {
+          "at_ms": 1945284,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 39
+        },
+        {
+          "at_ms": 1980273,
+          "stop": null,
+          "tools": [
+            "read",
+            "read"
+          ],
+          "turn": 40
+        },
+        {
+          "at_ms": 1990795,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 41
+        },
+        {
+          "at_ms": 2013757,
+          "stop": null,
+          "tools": [
+            "read"
+          ],
+          "turn": 42
+        },
+        {
+          "at_ms": 2026261,
+          "stop": null,
+          "tools": [
+            "read"
+          ],
+          "turn": 43
+        },
+        {
+          "at_ms": 2042638,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 44
+        },
+        {
+          "at_ms": 2064491,
+          "stop": null,
+          "tools": [
+            "read"
+          ],
+          "turn": 45
+        },
+        {
+          "at_ms": 2071815,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 46
+        },
+        {
+          "at_ms": 2129627,
+          "stop": null,
+          "tools": [
+            "read"
+          ],
+          "turn": 47
+        },
+        {
+          "at_ms": 2146133,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 48
+        },
+        {
+          "at_ms": 2174878,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 49
+        },
+        {
+          "at_ms": 2178933,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 50
+        },
+        {
+          "at_ms": 2192655,
+          "stop": null,
+          "tools": [],
+          "turn": 51
+        }
+      ],
+      "wall_s": 2195.6
+    },
+    "phase2": {
+      "api_retry_events": 0,
+      "compactions": 0,
+      "grade": {
+        "checks": {
+          "ai_answers_within_3s": true,
+          "ai_pits_not_clickable": true,
+          "attract_mode_plays": true,
+          "canvas_not_blank": true,
+          "click_equals_play": true,
+          "commentary_events": true,
+          "difficulty_levels": true,
+          "display_matches_end": true,
+          "display_matches_state": true,
+          "fits_390_viewport": true,
+          "fps_30": false,
+          "known_positions": true,
+          "loads_without_errors": true,
+          "no_console_errors": true,
+          "random_game_ends": true,
+          "seed_total_conserved": true,
+          "strong_ai_beats_random": true,
+          "tap_targets_44px": true
+        },
+        "demo_fps": 20,
+        "of": 18,
+        "score": 17
+      },
+      "non_json_lines": 1,
+      "operations": {
+        "read": 8,
+        "search": 2,
+        "shell": 33,
+        "write": 2
+      },
+      "permission_denials": 0,
+      "retry_after_compaction": null,
+      "snapshot_s": 60,
+      "time_limit_s": 1200,
+      "timed_out": false,
+      "tokens": {
+        "basis": "model_usage",
+        "cache_write": 119662,
+        "cached_input": 3931104,
+        "input": 4050852,
+        "output": 54392
+      },
+      "tool_errors": 5,
+      "tool_results": 45,
+      "turns": [
+        {
+          "at_ms": 3113,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 1
+        },
+        {
+          "at_ms": 6001,
+          "stop": null,
+          "tools": [
+            "read",
+            "read",
+            "read"
+          ],
+          "turn": 2
+        },
+        {
+          "at_ms": 8895,
+          "stop": null,
+          "tools": [
+            "read"
+          ],
+          "turn": 3
+        },
+        {
+          "at_ms": 65535,
+          "stop": null,
+          "tools": [
+            "read",
+            "search"
+          ],
+          "turn": 4
+        },
+        {
+          "at_ms": 68901,
+          "stop": null,
+          "tools": [
+            "read"
+          ],
+          "turn": 5
+        },
+        {
+          "at_ms": 72683,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 6
+        },
+        {
+          "at_ms": 76723,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 7
+        },
+        {
+          "at_ms": 79106,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 8
+        },
+        {
+          "at_ms": 146812,
+          "stop": null,
+          "tools": [
+            "read"
+          ],
+          "turn": 9
+        },
+        {
+          "at_ms": 156572,
+          "stop": null,
+          "tools": [
+            "write"
+          ],
+          "turn": 10
+        },
+        {
+          "at_ms": 167689,
+          "stop": null,
+          "tools": [
+            "search"
+          ],
+          "turn": 11
+        },
+        {
+          "at_ms": 170238,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 12
+        },
+        {
+          "at_ms": 172788,
+          "stop": null,
+          "tools": [
+            "write"
+          ],
+          "turn": 13
+        },
+        {
+          "at_ms": 192764,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 14
+        },
+        {
+          "at_ms": 203454,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 15
+        },
+        {
+          "at_ms": 219903,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 16
+        },
+        {
+          "at_ms": 225567,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 17
+        },
+        {
+          "at_ms": 243085,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 18
+        },
+        {
+          "at_ms": 282061,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 19
+        },
+        {
+          "at_ms": 311602,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 20
+        },
+        {
+          "at_ms": 316619,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 21
+        },
+        {
+          "at_ms": 338753,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 22
+        },
+        {
+          "at_ms": 345716,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 23
+        },
+        {
+          "at_ms": 354377,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 24
+        },
+        {
+          "at_ms": 365882,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 25
+        },
+        {
+          "at_ms": 372597,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 26
+        },
+        {
+          "at_ms": 380879,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 27
+        },
+        {
+          "at_ms": 392457,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 28
+        },
+        {
+          "at_ms": 418113,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 29
+        },
+        {
+          "at_ms": 420264,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 30
+        },
+        {
+          "at_ms": 439245,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 31
+        },
+        {
+          "at_ms": 453830,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 32
+        },
+        {
+          "at_ms": 472490,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 33
+        },
+        {
+          "at_ms": 478238,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 34
+        },
+        {
+          "at_ms": 520118,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 35
+        },
+        {
+          "at_ms": 523237,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 36
+        },
+        {
+          "at_ms": 535165,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 37
+        },
+        {
+          "at_ms": 627222,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 38
+        },
+        {
+          "at_ms": 678977,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 39
+        },
+        {
+          "at_ms": 715708,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 40
+        },
+        {
+          "at_ms": 725730,
+          "stop": null,
+          "tools": [
+            "read"
+          ],
+          "turn": 41
+        },
+        {
+          "at_ms": 731129,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 42
+        },
+        {
+          "at_ms": 741054,
+          "stop": null,
+          "tools": [],
+          "turn": 43
+        }
+      ],
+      "wall_s": 745.8
+    }
+  },
+  "polish": {
+    "api_retry_events": 0,
+    "compactions": 0,
+    "grade": {
+      "checks": {
+        "ai_answers_within_3s": true,
+        "ai_pits_not_clickable": true,
+        "attract_mode_plays": true,
+        "canvas_not_blank": true,
+        "click_equals_play": true,
+        "commentary_events": true,
+        "difficulty_levels": true,
+        "display_matches_end": true,
+        "display_matches_state": true,
+        "fits_390_viewport": true,
+        "fps_30": true,
+        "known_positions": true,
+        "loads_without_errors": true,
+        "no_console_errors": true,
+        "random_game_ends": true,
+        "seed_total_conserved": true,
+        "strong_ai_beats_random": true,
+        "tap_targets_44px": true
+      },
+      "demo_fps": 59.9,
+      "of": 18,
+      "score": 18
+    },
+    "non_json_lines": 1,
+    "operations": {
+      "shell": 27,
+      "write": 1
+    },
+    "permission_denials": 0,
+    "retry_after_compaction": null,
+    "snapshot_s": 60,
+    "time_limit_s": 600,
+    "timed_out": false,
+    "tokens": {
+      "basis": "model_usage",
+      "cache_write": 48737,
+      "cached_input": 1061500,
+      "input": 1110293,
+      "output": 16475
+    },
+    "tool_errors": 2,
+    "tool_results": 28,
+    "turns": [
+      {
+        "at_ms": 2775,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 1
+      },
+      {
+        "at_ms": 5194,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 2
+      },
+      {
+        "at_ms": 6874,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 3
+      },
+      {
+        "at_ms": 11243,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 4
+      },
+      {
+        "at_ms": 14790,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 5
+      },
+      {
+        "at_ms": 17798,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 6
+      },
+      {
+        "at_ms": 27764,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 7
+      },
+      {
+        "at_ms": 33723,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 8
+      },
+      {
+        "at_ms": 37669,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 9
+      },
+      {
+        "at_ms": 62442,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 10
+      },
+      {
+        "at_ms": 111474,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 11
+      },
+      {
+        "at_ms": 115233,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 12
+      },
+      {
+        "at_ms": 116639,
+        "stop": null,
+        "tools": [
+          "shell",
+          "shell"
+        ],
+        "turn": 13
+      },
+      {
+        "at_ms": 182555,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 14
+      },
+      {
+        "at_ms": 187764,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 15
+      },
+      {
+        "at_ms": 188968,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 16
+      },
+      {
+        "at_ms": 239625,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 17
+      },
+      {
+        "at_ms": 264924,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 18
+      },
+      {
+        "at_ms": 303055,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 19
+      },
+      {
+        "at_ms": 315466,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 20
+      },
+      {
+        "at_ms": 318903,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 21
+      },
+      {
+        "at_ms": 343304,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 22
+      },
+      {
+        "at_ms": 347266,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 23
+      },
+      {
+        "at_ms": 351442,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 24
+      },
+      {
+        "at_ms": 358079,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 25
+      },
+      {
+        "at_ms": 365003,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 26
+      },
+      {
+        "at_ms": 373623,
+        "stop": null,
+        "tools": [
+          "write"
+        ],
+        "turn": 27
+      },
+      {
+        "at_ms": 384327,
+        "stop": null,
+        "tools": [],
+        "turn": 28
+      }
+    ],
+    "wall_s": 384.0
+  },
+  "run": 1,
+  "schema": "shootout-trace-v1",
+  "settings": {
+    "harness": "Claude Code 2.1.314",
+    "inference": "subscription",
+    "model": "Claude Opus 5.5"
+  }
+}

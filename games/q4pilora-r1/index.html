@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Gebeta — ገበጣ</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="hud">
+  <div id="hud-top">
+    <div id="brand">Gebeta <span class="amh">ገበጣ</span></div>
+    <div id="score">You 0 · Computer 0</div>
+    <div id="controls">
+      <select id="difficulty" aria-label="Computer level"></select>
+      <button id="learn" type="button">Learn</button>
+      <button id="watch" type="button">Watch</button>
+      <button id="mute" type="button">Sound on</button>
+      <button id="speak" type="button">Voice off</button>
+      <button id="new" type="button">New game</button>
+    </div>
+  </div>
+  <div id="difficulty-line">Neighbour — a friendly rival who likes an easy capture.</div>
+  <div id="caption" role="status"></div>
+  <div id="hint">Tap a glowing pit to sow your seeds.</div>
+</div>
+
+<div id="tutorial-bar" hidden>
+  <div id="tutorial-head">
+    <span id="tutorial-title"></span>
+    <span id="tutorial-progress"></span>
+  </div>
+  <div id="tutorial-text"></div>
+  <div id="tutorial-buttons">
+    <button id="tutorial-back" type="button">Back</button>
+    <button id="tutorial-skip" type="button">Skip</button>
+    <button id="tutorial-next" type="button" hidden>Next</button>
+  </div>
+</div>
+
+<div id="title-overlay">
+  <div id="title-card">
+    <div id="title-amh" class="amh">ገበጣ</div>
+    <div id="title-lat">Gebeta</div>
+    <div id="title-sub">The sowing game of Ethiopia</div>
+    <div id="title-buttons">
+      <button id="title-learn" type="button">Learn the game</button>
+      <button id="title-watch" type="button">Watch a game</button>
+    </div>
+    <div id="title-tap">Tap to play</div>
+    <div id="challenge-row">
+      <input id="challenge-input" type="text" placeholder="Challenge code" aria-label="Challenge code" autocomplete="off" spellcheck="false">
+      <button id="challenge-go" type="button">Play challenge</button>
+    </div>
+  </div>
+</div>
+
+<div id="end-overlay">
+  <div id="end-card">
+    <div id="end-amh" class="amh">ገበጣ</div>
+    <div id="end-text"></div>
+    <div id="end-stats"></div>
+    <div id="end-opp"></div>
+    <div id="end-code-row">
+      <span id="end-code-label">Challenge code</span>
+      <code id="end-code"></code>
+    </div>
+    <div id="end-buttons">
+      <button id="end-copy" type="button">Copy</button>
+      <button id="end-save" type="button">Save image</button>
+      <button id="end-again" type="button">Play again</button>
+    </div>
+    <input id="end-fallback" type="text" readonly hidden aria-label="Share text">
+  </div>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

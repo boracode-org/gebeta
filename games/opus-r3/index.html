@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Gebeta</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Gebeta board"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header id="top">
+  <div id="brand"><span class="latin">Gebeta</span> <span class="geez" lang="am">ገበጣ</span></div>
+  <div id="controls">
+    <button id="btn-level" class="chip" title="Choose your opponent">vs <span id="level-name">Neighbour</span></button>
+    <button id="btn-sound" class="chip" title="Sound on or off">Sound on</button>
+    <button id="btn-voice" class="chip" title="Spoken commentary">Voice off</button>
+    <button id="btn-new" class="chip" title="Start a new game">New game</button>
+  </div>
+  <div id="tibeb" aria-hidden="true"></div>
+</header>
+
+<footer id="bottom">
+  <div id="turn">Your turn</div>
+  <div id="caption" aria-live="polite"></div>
+  <div id="demo-note">Watch mode: the computer is playing both sides. Tap the board to play.</div>
+  <div id="start">
+    <div class="start-row" id="start-levels"></div>
+    <div id="start-blurb"></div>
+    <div id="start-hint">Tap one of your pits, the near row, to begin.</div>
+    <div class="start-row" id="start-more">
+      <button id="start-learn" class="chip">Learn</button>
+      <button id="start-watch" class="chip">Watch</button>
+      <button id="start-code" class="chip">Enter code</button>
+    </div>
+  </div>
+  <div id="tut" role="region" aria-label="Tutorial">
+    <div id="tut-step"></div>
+    <div id="tut-text" aria-live="polite"></div>
+    <div id="tut-hint" aria-live="assertive"></div>
+    <div class="row">
+      <button id="tut-back" class="chip">Back</button>
+      <button id="tut-skip" class="chip">Skip</button>
+      <button id="tut-next" class="chip on">Next</button>
+      <button id="tut-exit" class="chip">Exit</button>
+    </div>
+  </div>
+</footer>
+
+<div id="level-panel" class="panel hidden" role="dialog" aria-label="Choose your opponent">
+  <h2>Choose your opponent</h2>
+  <div id="panel-levels"></div>
+  <p id="panel-blurb"></p>
+  <div class="row" id="panel-more">
+    <button id="panel-learn" class="chip">Learn</button>
+    <button id="panel-watch" class="chip">Watch</button>
+    <button id="panel-code" class="chip">Enter code</button>
+  </div>
+  <button id="panel-close" class="chip">Done</button>
+</div>
+
+<div id="endcard" class="panel hidden" role="dialog" aria-label="Game over">
+  <h2 id="end-title">You win!</h2>
+  <p id="end-score"></p>
+  <div id="end-share">
+    <p id="end-opp"></p>
+    <p id="end-stats"></p>
+    <p id="end-code-line">Challenge code <code id="end-code"></code></p>
+    <div class="row">
+      <button id="end-copy" class="chip">Copy</button>
+      <button id="end-save" class="chip">Save image</button>
+    </div>
+    <p id="end-share-msg"></p>
+    <textarea id="end-share-text" class="hidden" readonly rows="3" aria-label="Share text"></textarea>
+  </div>
+  <div class="row" id="end-buttons">
+    <button id="end-again" class="chip">Play again</button>
+    <button id="end-level" class="chip">Change opponent</button>
+  </div>
+</div>
+
+<div id="code-panel" class="panel hidden" role="dialog" aria-label="Play a challenge">
+  <h2>Play a challenge</h2>
+  <p>Enter a code like GEBETA-12345-elder to replay that exact game.</p>
+  <input id="code-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="GEBETA-12345-elder">
+  <p id="code-error"></p>
+  <div class="row">
+    <button id="code-play" class="chip on">Play</button>
+    <button id="code-cancel" class="chip">Cancel</button>
+  </div>
+</div>
+
+<div id="nogl" class="hidden">This board needs WebGL to draw. The game still runs underneath.</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

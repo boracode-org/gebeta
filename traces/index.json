@@ -1,0 +1,78 @@
+{
+  "arms": [
+    {
+      "arm": "opus",
+      "phase2_score": 17,
+      "sha256": "b61a321261038f60e126073f1cd36993f8056e5afba65f49405b65041b6a13da",
+      "turns": 94,
+      "wall_s": 2941.4
+    },
+    {
+      "arm": "sonnet",
+      "phase2_score": 17,
+      "sha256": "adea0760a301999f910cde687e914d97db2cf23e52af5959fce28e9dbcf41567",
+      "turns": 27,
+      "wall_s": 1529.9
+    },
+    {
+      "arm": "haiku",
+      "phase2_score": 16,
+      "sha256": "4f182bca243a24d279bc98a4cd1001e314ef8a5f6a9747f858bd4a6cd9fae1a2",
+      "turns": 221,
+      "wall_s": 2462.6
+    },
+    {
+      "arm": "q4cc",
+      "phase2_score": 17,
+      "sha256": "1a71da47955f8cec38229b0b62cae1a43607746b09b4887d69964d464429cb1c",
+      "turns": 317,
+      "wall_s": 4179.1
+    },
+    {
+      "arm": "q4pi",
+      "phase2_score": 18,
+      "sha256": "f524fdd422382b5c894fc6b97f1d4f38f147a9259e6dfcda65af92a01586e4f0",
+      "turns": 312,
+      "wall_s": 2908.7
+    },
+    {
+      "arm": "q4pilora",
+      "phase2_score": 16,
+      "sha256": "0d62a1e2ccbd42e2fa0c4e6ba9da8bc25de857a7317faef331c30cfd639ab477",
+      "turns": 170,
+      "wall_s": 2632.8
+    },
+    {
+      "arm": "inkpi2",
+      "phase2_score": 16,
+      "sha256": "1a919b9f42a7090b3a9c28305965154501d266110a79775334e9492a1b39c174",
+      "turns": 350,
+      "wall_s": 4800.8
+    },
+    {
+      "arm": "inkbash",
+      "phase2_score": 6,
+      "sha256": "9e004b5d4749f20c0b24935061cf9d66003203042599c6cbf34c65f8e24c2225",
+      "turns": 209,
+      "wall_s": 4800.1
+    }
+  ],
+  "basis": {
+    "claude_time": "first_assistant_event",
+    "gpu": "documented_run_profile",
+    "held_mib": "model_report",
+    "null": "unreported",
+    "pi_time": "assistant_message_time",
+    "polish": "excluded",
+    "score": "phase2",
+    "time_origin": "phase_start",
+    "tokens_input": "including_cache",
+    "tool_counts": "requested",
+    "totals": [
+      "phase1",
+      "phase2"
+    ]
+  },
+  "run": 1,
+  "schema": "shootout-trace-v1"
+}

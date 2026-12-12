@@ -1,0 +1,12 @@
+Three.js r170
+Copyright 2010-2024 Three.js Authors. MIT license.
+The unchanged vendor/three.module.min.js is distributed with its full license
+in vendor/THREE-LICENSE.txt.
+Upstream: https://github.com/mrdoob/three.js/tree/r170
+License: https://github.com/mrdoob/three.js/blob/r170/LICENSE
+Vendor SHA-256: 08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7
+
+No font files are distributed. The stylesheet uses fonts installed on the
+visitor's device and its existing system fallback, without downloading fonts.
+The empty asset manifest preserves the original procedural textures and sound.
+No generated art, asset requests, tests, or experiment traces are included.

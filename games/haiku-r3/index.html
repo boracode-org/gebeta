@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Gebeta (ገበጣ), the sowing game of Ethiopia and Eritrea, played on a carved wooden board.">
+  <title>Gebeta · ገበጣ</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stage" aria-label="Gebeta board"></canvas>
+  <div id="labels" class="labels" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand">
+      <h1>Gebeta</h1>
+      <span class="amh" lang="am">ገበጣ</span>
+    </div>
+    <div class="meta">
+      <span id="levelPill" class="pill">Level</span>
+      <span id="demo" class="pill demo" hidden>Demo</span>
+    </div>
+  </header>
+  <div class="band" aria-hidden="true"></div>
+
+  <div class="status">
+    <p id="turn" class="turn" aria-live="polite"></p>
+    <p class="scores"><span id="scoreYou"></span><span id="scoreCpu"></span></p>
+  </div>
+
+  <section id="title" class="card title">
+    <p>Sow from the pits on your row, the near side. The seeds run anticlockwise round the board.</p>
+    <p class="hint">Tap a pit to begin.</p>
+    <p>New here? Press <strong>Learn</strong>. Have a challenge code? Enter it below.</p>
+    <form id="codeForm" class="code-form">
+      <input id="codeInput" type="text" placeholder="GEBETA-123-neighbour" aria-label="Challenge code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button type="submit">Play code</button>
+    </form>
+    <p id="codeStatus" class="code-status" aria-live="polite"></p>
+  </section>
+
+  <section id="tutorial" class="card tutorial" hidden>
+    <p id="tutStep" class="tut-step"></p>
+    <h2 id="tutTitle"></h2>
+    <p id="tutText"></p>
+    <p id="tutHint" class="tut-hint" aria-live="polite"></p>
+    <div class="tut-buttons">
+      <button id="tutBack" type="button">Back</button>
+      <button id="tutSkip" type="button">Skip</button>
+      <button id="tutNext" type="button" hidden>Next</button>
+    </div>
+  </section>
+
+  <p id="caption" class="caption" aria-live="polite"></p>
+
+  <footer class="controls">
+    <div class="level">
+      <label for="level">Opponent</label>
+      <select id="level"></select>
+      <p id="levelLine" class="level-line"></p>
+    </div>
+    <div class="buttons">
+      <button id="new" type="button">New game</button>
+      <button id="learn" type="button">Learn</button>
+      <button id="watch" type="button">Watch</button>
+      <button id="sound" type="button">Sound</button>
+      <button id="voice" type="button" hidden>Voice</button>
+    </div>
+  </footer>
+
+  <section id="endcard" class="card end" hidden>
+    <h2 id="endTitle"></h2>
+    <p id="endScore"></p>
+    <p id="endMeta" class="end-meta"></p>
+    <p id="endStats" class="end-meta"></p>
+    <div id="endShare">
+      <p class="end-code">Challenge code <span id="endCode"></span></p>
+      <div class="end-buttons">
+        <button id="copy" type="button">Copy</button>
+        <button id="saveImg" type="button">Save image</button>
+      </div>
+      <p id="shareStatus" class="share-status" aria-live="polite"></p>
+      <textarea id="shareFallback" class="share-fallback" rows="4" readonly hidden></textarea>
+    </div>
+    <button id="again" type="button">Play again</button>
+  </section>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

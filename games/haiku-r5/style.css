@@ -1,0 +1,353 @@
+
+:root {
+  --ink: #2b1a0c;
+  --paper: #f3e6cc;
+  --cloth: #efe5cf;
+  --indigo: #2d4a7a;
+  --ochre: #b07a2a;
+  --shadow: rgba(40, 22, 10, 0.55);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #c99a64;
+  color: var(--paper);
+  font-family: 'Noto Sans Ethiopic', 'Trebuchet MS', system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  touch-action: none;
+}
+
+#labels {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.count {
+  position: absolute;
+  left: 0;
+  top: 0;
+  min-width: 2.1em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--shadow);
+  color: #fff6e4;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  will-change: transform;
+}
+
+.count.store {
+  font-size: 18px;
+  background: rgba(60, 34, 14, 0.72);
+}
+
+.count.pop {
+  animation: pop 0.28s ease-out;
+}
+
+@keyframes pop {
+  0% { filter: brightness(1.6); }
+  100% { filter: none; }
+}
+
+#hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 10px 14px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  background: linear-gradient(to bottom, rgba(43, 26, 12, 0.72), rgba(43, 26, 12, 0));
+  pointer-events: none;
+}
+
+#hud > * { pointer-events: auto; }
+
+.brand h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #fff3dc;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.eth {
+  font-family: 'Noto Sans Ethiopic', sans-serif;
+  font-weight: 700;
+}
+
+#turn {
+  margin: 2px 0 0;
+  font-size: 15px;
+  color: #f6e2bd;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+}
+
+.level-line {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  margin: 0;
+  font-size: 14px;
+  color: #fff3dc;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.levels,
+.toggles,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+button {
+  font: inherit;
+  font-size: 14px;
+  padding: 7px 11px;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 240, 210, 0.45);
+  background: rgba(43, 26, 12, 0.55);
+  color: #fff3dc;
+  cursor: pointer;
+}
+
+button[aria-pressed='true'] {
+  background: var(--indigo);
+  border-color: #9fb6df;
+}
+
+button.primary {
+  background: var(--ochre);
+  border-color: #e6b970;
+  color: #241407;
+  font-weight: 700;
+  padding: 10px 22px;
+}
+
+.caption {
+  position: fixed;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  width: min(92vw, 640px);
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(43, 26, 12, 0.7);
+  color: #fff3dc;
+  font-size: 16px;
+  line-height: 1.35;
+  text-align: center;
+  min-height: 2.6em;
+  pointer-events: none;
+}
+
+.caption:empty { visibility: hidden; }
+
+.card {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 420px);
+  padding: 22px 20px;
+  border-radius: 14px;
+  background: linear-gradient(#f6ead2, #e9d7b2);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(40, 22, 10, 0.35);
+  border: 6px solid transparent;
+  border-image: repeating-linear-gradient(90deg, var(--indigo) 0 8px, var(--cloth) 8px 12px, var(--ochre) 12px 14px, var(--cloth) 14px 18px) 6;
+}
+
+.card[hidden] { display: none; }
+
+.card h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+.card .sub {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.card .pick {
+  margin: 8px 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.card .levels button {
+  background: #efe2c6;
+  color: var(--ink);
+  border-color: #b8966a;
+}
+
+.card .levels button[aria-pressed='true'] {
+  background: var(--indigo);
+  color: #fff;
+}
+
+.card #end-score {
+  font-size: 18px;
+  margin: 0 0 14px;
+}
+
+.card .row { margin-top: 10px; }
+
+.card .row button:not(.primary) {
+  background: #efe2c6;
+  color: var(--ink);
+  border-color: #b8966a;
+}
+
+.code-form {
+  margin-top: 16px;
+}
+
+.code-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.code-form input {
+  flex: 1 1 180px;
+  min-height: 44px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #b8966a;
+  background: #fbf4e4;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.code-form p {
+  min-height: 1.4em;
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #8a2d1a;
+}
+
+/* The lesson panel sits under the HUD and lets taps through to the board, except on its buttons. */
+.lesson {
+  top: 132px;
+  transform: translateX(-50%);
+  padding: 12px 16px;
+  pointer-events: none;
+}
+
+.lesson button { pointer-events: auto; }
+
+.lesson .step {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #7a4e18;
+}
+
+.lesson-text {
+  margin: 0;
+  min-height: 2.8em;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.lesson-hint {
+  min-height: 1.4em;
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #8a2d1a;
+}
+
+.end-line {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.share {
+  margin-top: 10px;
+}
+
+.share code {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 14px;
+  word-break: break-all;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.share-text {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #b8966a;
+  background: #fbf4e4;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.share-status {
+  min-height: 1.4em;
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+
+@media (max-width: 520px) {
+  .lesson { top: 160px; }
+  .brand h1 { font-size: 19px; }
+  #turn { font-size: 14px; }
+  .controls { align-items: stretch; width: 100%; }
+  .levels { justify-content: flex-start; }
+  .levels button { flex: 1 1 auto; padding: 6px 8px; }
+  .caption { bottom: 18px; font-size: 15px; }
+  .level-line { bottom: auto; top: 118px; left: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .count.pop { animation: none; }
+}

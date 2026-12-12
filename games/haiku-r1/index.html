@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <title>Gebeta · ገበጣ</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="labels" class="labels"></div>
+
+    <header class="hud-top">
+      <div class="tibeb" aria-hidden="true"></div>
+      <div class="title-row">
+        <h1><span class="en">Gebeta</span> <span class="am" lang="am">ገበጣ</span></h1>
+        <p class="sub">The sowing game of Ethiopia and Eritrea</p>
+      </div>
+      <div class="score">
+        <div class="side">
+          <span class="who" id="who0">You</span>
+          <span class="num" id="score0">0</span>
+        </div>
+        <div class="turn" id="turn">Your turn</div>
+        <div class="side">
+          <span class="num" id="score1">0</span>
+          <span class="who" id="who1">Neighbour</span>
+        </div>
+      </div>
+    </header>
+
+    <p id="caption" class="caption" role="status" aria-live="polite">Tap a pit to begin</p>
+
+    <footer class="hud-bottom">
+      <div class="levels" role="group" aria-label="Opponent">
+        <button type="button" data-level="newcomer" aria-pressed="false">Newcomer</button>
+        <button type="button" data-level="neighbour" aria-pressed="true">Neighbour</button>
+        <button type="button" data-level="elder" aria-pressed="false">Village Elder</button>
+      </div>
+      <p id="level-line" class="level-line"></p>
+      <div class="actions">
+        <button type="button" id="learn">Learn</button>
+        <button type="button" id="watch">Watch</button>
+        <button type="button" id="challenge-open">Challenge</button>
+        <button type="button" id="new-game">New game</button>
+        <button type="button" id="sound-toggle" aria-pressed="true">Sound on</button>
+        <button type="button" id="voice-toggle" aria-pressed="false">Voice off</button>
+      </div>
+    </footer>
+
+    <section id="lesson" class="lesson" aria-labelledby="lesson-title" hidden>
+      <p id="lesson-count" class="lesson-count"></p>
+      <h2 id="lesson-title"></h2>
+      <p id="lesson-text" class="lesson-text" role="status" aria-live="polite"></p>
+      <p id="lesson-hint" class="lesson-hint"></p>
+      <div class="lesson-actions">
+        <button type="button" id="lesson-back">Back</button>
+        <button type="button" id="lesson-skip">Skip</button>
+        <button type="button" id="lesson-next" hidden>Next</button>
+      </div>
+    </section>
+
+    <div id="end-card" class="end-card" hidden>
+      <div class="card" role="dialog" aria-labelledby="end-title">
+        <h2 id="end-title"></h2>
+        <p id="end-score"></p>
+        <p id="end-opponent" class="end-detail"></p>
+        <p id="end-stats" class="end-detail"></p>
+        <p class="end-detail">Challenge code <code id="end-code"></code></p>
+        <div class="end-actions">
+          <button type="button" id="end-copy">Copy</button>
+          <button type="button" id="end-save">Save image</button>
+          <button type="button" id="end-again">Play again</button>
+        </div>
+        <textarea id="share-text" class="share-text" readonly hidden></textarea>
+        <p id="share-status" class="share-status" role="status"></p>
+      </div>
+    </div>
+
+    <div id="challenge" class="overlay" hidden>
+      <div class="card" role="dialog" aria-labelledby="challenge-title">
+        <h2 id="challenge-title">Enter a challenge</h2>
+        <p class="end-detail">Paste the code a friend sent, for example GEBETA-2026-neighbour.</p>
+        <input id="challenge-input" class="challenge-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Challenge code" />
+        <p id="challenge-error" class="share-status" role="alert"></p>
+        <div class="end-actions">
+          <button type="button" id="challenge-go">Play this game</button>
+          <button type="button" id="challenge-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

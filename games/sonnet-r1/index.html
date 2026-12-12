@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gebeta ገበጣ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2a1a10">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" aria-label="Gebeta board"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header id="top" class="ui">
+  <h1 id="title">Gebeta <span class="am" lang="am">ገበጣ</span></h1>
+  <div id="hud">
+    <span class="pill" id="turn">Your turn</span>
+    <span class="pill" id="levelPill">Level: Neighbour</span>
+  </div>
+  <div id="tibeb" role="presentation"></div>
+</header>
+
+<div id="endcard" class="panel" role="dialog" aria-label="Game result" hidden>
+  <div id="endTitle">Game over</div>
+  <div id="endScore"></div>
+  <ul id="endFacts">
+    <li id="endLevel"></li>
+    <li id="endCaps"></li>
+  </ul>
+  <div id="endCodeRow">Challenge code <b id="endCode" class="code"></b></div>
+  <textarea id="shareText" readonly rows="4" aria-label="Share text" hidden></textarea>
+  <div id="shareMsg" role="status" aria-live="polite"></div>
+  <div class="row">
+    <button id="copyShare" type="button" class="primary">Copy</button>
+    <button id="saveImg" type="button">Save image</button>
+    <button id="again" type="button">Play again</button>
+  </div>
+</div>
+
+<div id="chalPanel" class="panel" role="dialog" aria-label="Enter a challenge code" hidden>
+  <label for="chalInput">Challenge code</label>
+  <input id="chalInput" type="text" placeholder="GEBETA-1234-neighbour" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40">
+  <div id="chalMsg" role="status" aria-live="polite"></div>
+  <div class="row">
+    <button id="chalGo" type="button" class="primary">Start</button>
+    <button id="chalCancel" type="button">Cancel</button>
+  </div>
+</div>
+
+<footer id="dock" class="ui">
+  <div id="caption" role="status" aria-live="polite">Welcome. Tap a glowing pit on your row to sow its seeds.</div>
+  <div id="demoNote" role="status" hidden>Watch mode: the computer plays both sides. Tap anywhere to play.</div>
+  <div id="tutorial" class="panel" hidden>
+    <div id="tutHead"></div>
+    <div id="tutText" role="status" aria-live="polite"></div>
+    <div id="tutHint" role="status" aria-live="polite"></div>
+    <div class="row">
+      <button id="tutBack" type="button">Back</button>
+      <button id="tutSkip" type="button">Skip</button>
+      <button id="tutNext" type="button" class="primary">Next</button>
+      <button id="tutClose" type="button">Close</button>
+    </div>
+  </div>
+  <div id="controls">
+    <button id="play" type="button" class="primary">Play</button>
+    <label class="sel"><span class="sr">Level</span>
+      <select id="level" aria-label="Computer level"></select></label>
+    <button id="mute" type="button">Sound on</button>
+    <button id="voice" type="button">Voice off</button>
+    <button id="help" type="button">Learn</button>
+    <button id="watch" type="button">Watch</button>
+    <button id="challenge" type="button">Challenge</button>
+    <button id="newgame" type="button">New game</button>
+  </div>
+</footer>
+
+<script src="engine.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

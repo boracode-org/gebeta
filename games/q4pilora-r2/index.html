@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Gebeta — the sowing game of Ethiopia</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="tibeb" aria-hidden="true"></div>
+
+  <header id="hud">
+    <div id="titlebox">
+      <span id="title-en">Gebeta</span>
+      <span id="title-am" lang="am">ገበጣ</span>
+    </div>
+    <div id="midbox">
+      <div id="status">Your turn</div>
+      <div id="scores"><span class="sc">You <b id="score0">0</b></span><span class="scsep">·</span><span class="sc" id="pname1">Neighbour <b id="score1">0</b></span></div>
+    </div>
+    <div id="controls">
+      <div id="diffs" role="group" aria-label="Difficulty"></div>
+      <button id="btn-mute" class="ctl" type="button" aria-pressed="false" title="Sound">Sound on</button>
+      <button id="btn-speak" class="ctl" type="button" aria-pressed="false" title="Spoken commentary">Speak off</button>
+      <button id="btn-new" class="ctl" type="button">New game</button>
+    </div>
+  </header>
+
+  <div id="stage">
+    <canvas id="scene"></canvas>
+    <div id="caption" role="status" aria-live="polite"></div>
+    <div id="blurb"></div>
+    <div id="endcard" class="gone">
+      <div id="endcard-text"></div>
+      <button id="btn-again" type="button">Play again</button>
+    </div>
+  </div>
+
+  <div id="title-overlay">
+    <div id="title-card">
+      <div id="overlay-am" lang="am">ገበጣ</div>
+      <div id="overlay-en">Gebeta</div>
+      <div id="overlay-sub">The sowing game of the Ethiopian highlands</div>
+      <button id="btn-play" type="button">Play</button>
+      <div id="overlay-hint">Tap a glowing pit to sow your seeds</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>

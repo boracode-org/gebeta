@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Gebeta — ገበጣ</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+
+  <!-- pit count labels, positioned by JS -->
+  <div id="labels" aria-hidden="true">
+    <div class="pitlabel" id="lbl0">3</div><div class="pitlabel" id="lbl1">3</div>
+    <div class="pitlabel" id="lbl2">3</div><div class="pitlabel" id="lbl3">3</div>
+    <div class="pitlabel" id="lbl4">3</div><div class="pitlabel" id="lbl5">3</div>
+    <div class="pitlabel" id="lbl6">3</div><div class="pitlabel" id="lbl7">3</div>
+    <div class="pitlabel" id="lbl8">3</div><div class="pitlabel" id="lbl9">3</div>
+    <div class="pitlabel" id="lbl10">3</div><div class="pitlabel" id="lbl11">3</div>
+  </div>
+
+  <header id="hud">
+    <div id="tibeb" aria-hidden="true"></div>
+    <div id="hudrow">
+      <div id="title">
+        <span id="title-en">Gebeta</span>
+        <span id="title-am" lang="am">ገበጣ</span>
+      </div>
+      <div id="hudinfo">
+        <span id="score-hud">You <b id="score0">0</b> &nbsp;·&nbsp; Computer <b id="score1">0</b></span>
+        <span id="difficulty-hud">Village Elder</span>
+        <span id="turn-hud">Your turn</span>
+      </div>
+      <div id="hudbtns">
+        <button id="btn-learn" title="Learn to play">Learn</button>
+        <button id="btn-watch" title="Watch the computer play">Watch</button>
+        <button id="btn-mute" title="Sound" aria-label="Toggle sound">Sound on</button>
+        <button id="btn-voice" title="Spoken commentary" aria-label="Toggle spoken commentary">Voice off</button>
+        <button id="btn-new" title="New game">New game</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="caption" role="status"></div>
+
+  <div id="endcard" class="hidden">
+    <div id="endcard-box">
+      <div id="endcard-tibeb" aria-hidden="true"></div>
+      <div id="end-title">Game over</div>
+      <div id="end-am" lang="am">ገበጣ</div>
+      <div id="end-score"></div>
+      <div id="end-detail"></div>
+      <div id="end-code" title="Challenge code">GEBETA-0-elder</div>
+      <div id="end-btns">
+        <button id="btn-again">Play again</button>
+        <button id="btn-copy">Copy</button>
+        <button id="btn-save">Save image</button>
+      </div>
+      <div id="end-fallback" class="hidden">
+        <div class="fb-label">Copy this text:</div>
+        <textarea id="end-share-text" readonly aria-label="Share text"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div id="tut" class="hidden">
+    <div id="tut-box">
+      <div id="tut-step"></div>
+      <div id="tut-text"></div>
+      <div id="tut-nav">
+        <button id="tut-back">Back</button>
+        <button id="tut-skip">Skip</button>
+        <button id="tut-next" class="hidden">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="title-screen">
+    <div id="title-box">
+      <div id="big-am" lang="am">ገበጣ</div>
+      <div id="big-en">Gebeta — the sowing game of the highlands</div>
+      <div id="difficulty-pick">
+        <span class="dpick-label">Opponent:</span>
+        <span id="dpick-buttons"></span>
+        <div id="dpick-char"></div>
+      </div>
+      <div id="challenge-row">
+        <label for="challenge-input">Challenge code:</label>
+        <input id="challenge-input" type="text" autocomplete="off" autocapitalize="characters"
+               placeholder="GEBETA-123456-elder" spellcheck="false">
+        <button id="btn-challenge">Play</button>
+      </div>
+      <div id="title-btns">
+        <button id="btn-learn-title">Learn</button>
+        <button id="btn-watch-title">Watch</button>
+      </div>
+      <div id="title-hint">Tap a pit to play</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

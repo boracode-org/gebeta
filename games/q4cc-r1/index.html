@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Gebeta — ገበጣ</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="labels" aria-hidden="true"></div>
+
+<header id="hud">
+  <div class="hud-left">
+    <span id="hudTurn">Your turn</span>
+    <span class="hud-sep">·</span>
+    <span id="hudDiff">Neighbour</span>
+  </div>
+  <div class="hud-right">
+    <span class="hud-score-label">Seeds</span>
+    <span id="hudScore">0 — 0</span>
+  </div>
+</header>
+
+<div id="caption" role="status" aria-live="polite"></div>
+
+<!-- tutorial: staged lessons, taught by tapping (R-TUT-1, R-TUT-2) -->
+<aside id="tutorial" hidden>
+  <div class="tut-head">
+    <span id="tutStep"></span>
+    <span id="tutTitle"></span>
+  </div>
+  <div id="tutText" aria-live="polite"></div>
+  <div class="tut-actions">
+    <button id="tutBack" type="button" title="Back to the previous lesson">Back</button>
+    <button id="tutSkip" type="button" title="Leave this lesson">Skip</button>
+    <button id="tutNext" type="button" hidden>Next</button>
+  </div>
+</aside>
+
+<div id="controls">
+  <div id="diffBtns" role="group" aria-label="Difficulty"></div>
+  <div class="ctrl-row">
+    <button id="btnNew" type="button" title="New game">New game</button>
+    <button id="btnLearn" type="button" title="Learn the rules by playing">Learn</button>
+    <button id="btnMute" type="button" aria-pressed="false" title="Sound on/off">🔊</button>
+    <button id="btnVoice" type="button" aria-pressed="false" title="Spoken commentary">Voice off</button>
+    <button id="btnDemo" type="button" title="Watch the computer play both sides">Watch</button>
+  </div>
+  <form id="challengeForm" class="ctrl-row" autocomplete="off">
+    <label id="challengeLabel" for="challengeInput">Challenge code</label>
+    <input id="challengeInput" type="text" spellcheck="false" autocapitalize="characters"
+           placeholder="GEBETA-12345-elder" aria-describedby="challengeLabel">
+    <button id="btnChallenge" type="submit">Play it</button>
+  </form>
+  <div id="diffBlurb"></div>
+</div>
+
+<div id="endCard" role="dialog" aria-modal="false">
+  <div class="end-inner">
+    <div class="end-geez" aria-hidden="true">ገበጣ</div>
+    <div id="endResult"></div>
+    <div id="endScore"></div>
+    <div id="endStats">
+      <div id="endOpp"></div>
+      <div id="endCounts"></div>
+    </div>
+    <div class="end-code">
+      <span class="end-code-label">Challenge code</span>
+      <code id="endCode"></code>
+    </div>
+    <div class="end-actions">
+      <button id="btnEndCopy" type="button" title="Copy a spoiler-free share text">Copy</button>
+      <button id="btnEndImage" type="button" title="Download the end card as a PNG">Save image</button>
+      <button id="btnEndNew" type="button">Play again</button>
+    </div>
+    <div id="endNote" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<!-- clipboard was refused: hand back selectable text instead (R-SHARE-2) -->
+<div id="shareFallback" hidden role="dialog" aria-modal="false">
+  <div class="sf-inner">
+    <div class="sf-title">Copy this text</div>
+    <div id="shareFallbackText" class="sf-text"></div>
+    <div class="sf-hint">The clipboard was blocked, so the text above is selected for you. Copy it, then close.</div>
+    <button id="btnSfClose" type="button">Close</button>
+  </div>
+</div>
+
+<div id="title">
+  <div class="title-inner">
+    <div class="title-geez">ገበጣ</div>
+    <div class="title-latin">Gebeta</div>
+    <div class="title-sub">The Ethiopian sowing game — tap a pit to begin</div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

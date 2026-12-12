@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gebeta ገበጣ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2a1a10">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Gebeta board"></canvas>
+<div id="labels" aria-hidden="false"></div>
+
+<header id="hud">
+  <div class="row top">
+    <h1 id="title">Gebeta <span class="geez" lang="am">ገበጣ</span></h1>
+    <div id="levels" role="radiogroup" aria-label="Computer level"></div>
+    <div class="spacer"></div>
+    <button id="btnMute" type="button" aria-pressed="false">Sound on</button>
+  </div>
+  <p id="levelLine"></p>
+  <div id="tibeb" aria-hidden="true"></div>
+</header>
+
+<div id="demoBadge" hidden>Demo: the computer plays both sides. Tap anywhere to play.</div>
+
+<footer id="bottom">
+  <section id="tutor" hidden aria-label="Tutorial">
+    <div class="tutHead"><b id="tutStep">Lesson 1 of 4</b><span id="tutTitle"></span></div>
+    <p id="tutMsg" aria-live="polite"></p>
+    <p id="tutHint" aria-live="assertive"></p>
+    <div class="tutBtns">
+      <button id="tutBack" type="button">Back</button>
+      <button id="tutSkip" type="button">Skip</button>
+      <button id="tutNext" type="button" class="primary" hidden>Next</button>
+    </div>
+  </section>
+  <div id="caption" aria-live="polite"></div>
+  <div class="statusrow">
+    <div id="status">Tap a glowing pit to begin.</div>
+    <div class="tools">
+      <button id="btnPlay" type="button" class="primary">Play</button>
+      <button id="btnLearn" type="button">Learn</button>
+      <button id="btnWatch" type="button">Watch</button>
+      <button id="btnNew" type="button">New game</button>
+      <button id="btnChallenge" type="button">Challenge</button>
+      <button id="btnVoice" type="button" aria-pressed="false">Voice off</button>
+      <button id="btnHelp" type="button">How to play</button>
+    </div>
+  </div>
+</footer>
+
+<div id="endcard" hidden>
+  <div class="card">
+    <h2 id="endTitle"></h2>
+    <p id="endScore"></p>
+    <p id="endOpp" class="endLine"></p>
+    <p id="endStats" class="endLine"></p>
+    <p id="endEmoji" class="endLine"></p>
+    <p class="endLine">Challenge code <code id="endCode"></code></p>
+    <textarea id="shareText" readonly rows="4" hidden aria-label="Share text"></textarea>
+    <p id="shareMsg" class="endLine small" aria-live="polite"></p>
+    <div class="endBtns">
+      <button id="btnCopy" type="button">Copy</button>
+      <button id="btnSave" type="button">Save image</button>
+      <button id="btnEndChallenge" type="button">Enter code</button>
+      <button id="btnAgain" type="button" class="primary">Play again</button>
+    </div>
+  </div>
+</div>
+
+<div id="challenge" hidden>
+  <form class="card" id="challengeForm" autocomplete="off">
+    <h2>Play a challenge</h2>
+    <p class="small">Enter a code such as GEBETA-12345-elder. You get the same seed and the same computer level.</p>
+    <input id="challengeInput" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="GEBETA-12345-elder" aria-label="Challenge code">
+    <p id="challengeErr" class="small err" aria-live="polite"></p>
+    <div class="endBtns">
+      <button id="challengeCancel" type="button">Cancel</button>
+      <button id="challengeGo" type="submit" class="primary">Start</button>
+    </div>
+  </form>
+</div>
+
+<div id="help" hidden>
+  <div class="card">
+    <h2>How to play Gebeta</h2>
+    <ul>
+      <li>Your pits are the near row. Tap one to lift all its seeds and sow them one by one, anticlockwise.</li>
+      <li>Last seed lands in a pit that already had seeds? Lift that next pit's seeds and keep sowing (a relay). If the next pit is empty, the turn ends.</li>
+      <li>Last seed lands in an empty pit? You capture the whole next pit into your basket.</li>
+      <li>When a row runs empty, the other player sweeps up what is left. Most seeds wins.</li>
+    </ul>
+    <button id="btnHelpClose" type="button" class="primary">Got it</button>
+  </div>
+</div>
+
+<script src="engine.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

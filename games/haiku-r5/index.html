@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>Gebeta · ገበጣ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="scene" aria-label="Gebeta board"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <header id="hud">
+    <div class="brand">
+      <h1>Gebeta <span class="eth" lang="am">ገበጣ</span></h1>
+      <p id="turn" role="status">Your turn</p>
+    </div>
+    <div class="controls">
+      <div class="levels" data-levels aria-label="Opponent"></div>
+      <div class="toggles">
+        <button id="mute" type="button">Sound on</button>
+        <button id="voice" type="button" aria-pressed="false">Voice off</button>
+        <button id="menu" type="button">Menu</button>
+      </div>
+    </div>
+    <p class="level-line">Opponent: <strong id="level-name">Neighbour</strong></p>
+  </header>
+
+  <p id="caption" class="caption" aria-live="polite"></p>
+
+  <section id="title" class="card" hidden>
+    <h2>Gebeta <span class="eth" lang="am">ገበጣ</span></h2>
+    <p class="sub">The sowing game of Adigrat. Sow from your row, relay round the board, and take the seeds in your store.</p>
+    <p class="pick">Choose your opponent</p>
+    <div class="levels" data-levels></div>
+    <button id="start" class="primary" type="button">Start</button>
+    <div class="row">
+      <button id="learn" type="button">Learn</button>
+      <button id="watch" type="button">Watch</button>
+    </div>
+    <form id="code-form" class="code-form">
+      <label for="code">Have a challenge code?</label>
+      <div class="row">
+        <input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="GEBETA-123456789-neighbour">
+        <button type="submit">Play code</button>
+      </div>
+      <p id="code-msg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="lesson" class="card lesson" aria-live="polite" hidden>
+    <p id="lesson-step" class="step"></p>
+    <p id="lesson-text" class="lesson-text"></p>
+    <p id="lesson-hint" class="lesson-hint" role="status"></p>
+    <div class="row">
+      <button id="lesson-back" type="button">Back</button>
+      <button id="lesson-skip" type="button">Skip</button>
+      <button id="lesson-next" class="primary" type="button" hidden>Next</button>
+    </div>
+  </section>
+
+  <section id="end" class="card" hidden>
+    <h2 id="end-head">Game over</h2>
+    <p id="end-score"></p>
+    <p id="end-opponent" class="end-line"></p>
+    <p id="end-counts" class="end-line"></p>
+    <div id="share" class="share">
+      <p class="end-line">Challenge code <code id="end-code"></code></p>
+      <div class="row">
+        <button id="copy-share" type="button">Copy</button>
+        <button id="save-image" type="button">Save image</button>
+      </div>
+      <textarea id="share-text" class="share-text" rows="4" readonly hidden aria-label="Share text"></textarea>
+      <p id="share-status" class="share-status" role="status"></p>
+    </div>
+    <div class="row">
+      <button id="again" class="primary" type="button">Play again</button>
+      <button id="end-close" type="button">Close</button>
+    </div>
+  </section>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>

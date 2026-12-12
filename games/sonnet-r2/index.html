@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Gebeta ገበጣ</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Gebeta board"></canvas>
+<div id="labels" aria-hidden="true"><div id="pin" class="pin" hidden></div></div>
+<div id="demo" hidden>Demo: the computer plays both sides. Tap anywhere to play.</div>
+
+<header id="top">
+  <div class="tibeb" aria-hidden="true"></div>
+  <div class="titlebar">
+    <h1>Gebeta <span class="am" lang="am">ገበጣ</span></h1>
+    <span class="sub">The sowing game of Ethiopia and Eritrea</span>
+    <button id="btn-sound" type="button" aria-pressed="false">Sound on</button>
+  </div>
+</header>
+
+<footer id="bottom">
+  <div id="status">Welcome. You move first: tap a glowing pit.</div>
+  <div id="captions" aria-live="polite"></div>
+  <div id="levels" role="group" aria-label="Computer level"></div>
+  <div id="levelinfo"></div>
+  <div class="tools">
+    <button id="btn-voice" type="button">Voice off</button>
+    <button id="btn-howto" type="button">How to play</button>
+    <button id="btn-learn" type="button">Learn</button>
+    <button id="btn-watch" type="button">Watch</button>
+    <button id="btn-challenge" type="button">Challenge</button>
+    <button id="btn-new" type="button">New game</button>
+  </div>
+</footer>
+
+<div id="card" class="panel" hidden>
+  <h2 id="card-title">Game over</h2>
+  <p id="card-score"></p>
+  <dl id="card-facts">
+    <dt>Opponent</dt><dd id="card-opp"></dd>
+    <dt>Captures</dt><dd id="card-caps"></dd>
+    <dt>Relays</dt><dd id="card-relays"></dd>
+    <dt>Challenge code</dt><dd><code id="card-code"></code></dd>
+  </dl>
+  <textarea id="share-text" readonly rows="4" aria-label="Share text" hidden></textarea>
+  <div id="card-msg" aria-live="polite"></div>
+  <div class="row">
+    <button id="card-copy" type="button">Copy</button>
+    <button id="card-save" type="button">Save image</button>
+  </div>
+  <div class="row">
+    <button id="card-again" type="button">Play again</button>
+    <button id="card-replay" type="button">Replay challenge</button>
+  </div>
+  <div class="row"><button id="card-enter" type="button">Enter a code</button></div>
+</div>
+
+<div id="challenge" class="panel" hidden>
+  <h2>Play a challenge</h2>
+  <p>Enter a code like GEBETA-123456-elder to play the very same game.</p>
+  <input id="challenge-input" type="text" placeholder="GEBETA-123456-neighbour" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Challenge code">
+  <div id="challenge-msg" aria-live="polite"></div>
+  <div class="row">
+    <button id="challenge-go" type="button">Play</button>
+    <button id="challenge-close" type="button">Close</button>
+  </div>
+</div>
+
+<div id="tut" class="panel" hidden role="dialog" aria-label="Tutorial">
+  <div class="tut-head"><span id="tut-step"></span><button id="tut-exit" type="button">Exit</button></div>
+  <h2 id="tut-title"></h2>
+  <p id="tut-text" aria-live="polite"></p>
+  <div class="row">
+    <button id="tut-back" type="button">Back</button>
+    <button id="tut-skip" type="button">Skip</button>
+    <button id="tut-next" type="button" hidden>Next</button>
+  </div>
+</div>
+
+<div id="howto" class="panel" hidden>
+  <h2>How to play</h2>
+  <ul>
+    <li>Tap one of your pits (the near row). Its seeds are sown one by one, anticlockwise.</li>
+    <li>If the last seed lands in a pit that already had seeds, the next pit's seeds are picked up and sowing relays on. An empty next pit ends your turn.</li>
+    <li>If the last seed lands in an empty pit, you capture the seeds in the next pit.</li>
+    <li>When a row is empty the game ends; the other player keeps what is left. Most seeds wins.</li>
+  </ul>
+  <button id="howto-close" type="button">Got it</button>
+</div>
+
+<script src="engine.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

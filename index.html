@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play two AI-built versions of Gebeta before you see the scores. Compare 16 browser games and inspect eight coding traces in Would You Ship It?">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Play Gebeta · Would You Ship It? · Boracode</title>
+  <link rel="stylesheet" href="board.css">
+</head>
+<body>
+<main>
+  <header><a href="https://boracode.ai/">Boracode</a><span>Would You Ship It? &nbsp; / &nbsp; 01</span></header>
+  <section class="lead" aria-labelledby="title">
+    <div class="pit" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="kicker">Gebeta &nbsp; / &nbsp; The player test</p>
+    <h1 id="title">Can you count<br>the stones?</h1>
+    <p>Play one move in each game. Cover a number with your finger. Can you tell how many stones landed in the pit?</p>
+    <div class="choices">
+      <a href="games/q4pi-r1/index.html" target="_blank" rel="noopener noreferrer">Play A <span aria-hidden="true">↗</span></a>
+      <a href="games/q4cc-r1/index.html" target="_blank" rel="noopener noreferrer">Play B <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="small">Each game opens in a new tab. Come back here once you’ve picked a favourite.</p>
+  </section>
+  <details id="score">
+    <summary>Which one passed every test?</summary>
+    <div class="answer">
+      <p><strong>A passed 18/18. B passed 17/18.</strong> B missed the 30 frames per second cutoff in the automated demo. It ran at 5.5. A ran at 59.9.</p>
+      <p>Both used Qwen4-35B-A3B on a 32 GB AMD Radeon AI PRO R9700. The coding tool changed. A used pi and B used Claude Code. Both games reported the right counts. The tests never asked a player to count the stones.</p>
+    </div>
+  </details>
+  <section class="archive">
+    <p class="kicker">16 builds &nbsp; / &nbsp; 8 traces</p>
+    <h2>Try another board</h2>
+    <p>Each trace covers the first run with that setup. Extra builds are here to play. They don’t inherit a score. Inkling in Claude Code has a trace only.</p>
+    <ul>
+      <li>
+        <div><strong>Qwen4-35B-A3B</strong><small>pi 1.8.0</small></div>
+        <div class="links"><a aria-label="Play Qwen4-35B-A3B in pi 1.8.0, build 1" href="games/q4pi-r1/index.html" target="_blank" rel="noopener noreferrer">1</a><a class="trace" aria-label="Read q4pi trace" href="traces/q4pi.json">Trace</a></div>
+      </li>
+      <li>
+        <div><strong>Qwen4-35B-A3B</strong><small>Claude Code 2.1.314</small></div>
+        <div class="links"><a aria-label="Play Qwen4-35B-A3B in Claude Code 2.1.314, build 1" href="games/q4cc-r1/index.html" target="_blank" rel="noopener noreferrer">1</a><a class="trace" aria-label="Read q4cc trace" href="traces/q4cc.json">Trace</a></div>
+      </li>
+      <li>
+        <div><strong>Qwen4-35B-A3B + LoRA</strong><small>pi 1.8.0</small></div>
+        <div class="links"><a aria-label="Play Qwen4-35B-A3B + LoRA in pi 1.8.0, build 1" href="games/q4pilora-r1/index.html" target="_blank" rel="noopener noreferrer">1</a><a aria-label="Play Qwen4-35B-A3B + LoRA in pi 1.8.0, build 2" href="games/q4pilora-r2/index.html" target="_blank" rel="noopener noreferrer">2</a><a class="trace" aria-label="Read q4pilora trace" href="traces/q4pilora.json">Trace</a></div>
+      </li>
+      <li>
+        <div><strong>Inkling-2-mini</strong><small>pi 1.7.0</small></div>
+        <div class="links"><a aria-label="Play Inkling-2-mini in pi 1.7.0, build 1" href="games/inkpi2-r1/index.html" target="_blank" rel="noopener noreferrer">1</a><a class="trace" aria-label="Read inkpi2 trace" href="traces/inkpi2.json">Trace</a></div>
+      </li>
+      <li>
+        <div><strong>Inkling-2-mini</strong><small>Claude Code 2.1.314</small></div>
+        <div class="links"><a class="trace" aria-label="Read inkbash trace" href="traces/inkbash.json">Trace</a></div>
+      </li>
+      <li>
+        <div><strong>Claude Opus 5.5</strong><small>Claude Code 2.1.314</small></div>
+        <div class="links"><a aria-label="Play Claude Opus 5.5 in Claude Code 2.1.314, build 1" href="games/opus-r1/index.html" target="_blank" rel="noopener noreferrer">1</a><a aria-label="Play Claude Opus 5.5 in Claude Code 2.1.314, build 2" href="games/opus-r2/index.html" target="_blank" rel="noopener noreferrer">2</a><a aria-label="Play Claude Opus 5.5 in Claude Code 2.1.314, build 3" href="games/opus-r3/index.html" target="_blank" rel="noopener noreferrer">3</a><a class="trace" aria-label="Read opus trace" href="traces/opus.json">Trace</a></div>
+      </li>
+      <li>
+        <div><strong>Claude Sonnet 5.5</strong><small>Claude Code 2.1.314</small></div>
+        <div class="links"><a aria-label="Play Claude Sonnet 5.5 in Claude Code 2.1.314, build 1" href="games/sonnet-r1/index.html" target="_blank" rel="noopener noreferrer">1</a><a aria-label="Play Claude Sonnet 5.5 in Claude Code 2.1.314, build 2" href="games/sonnet-r2/index.html" target="_blank" rel="noopener noreferrer">2</a><a aria-label="Play Claude Sonnet 5.5 in Claude Code 2.1.314, build 3" href="games/sonnet-r3/index.html" target="_blank" rel="noopener noreferrer">3</a><a class="trace" aria-label="Read sonnet trace" href="traces/sonnet.json">Trace</a></div>
+      </li>
+      <li>
+        <div><strong>Claude Haiku 5.5</strong><small>Claude Code 2.1.314</small></div>
+        <div class="links"><a aria-label="Play Claude Haiku 5.5 in Claude Code 2.1.314, build 1" href="games/haiku-r1/index.html" target="_blank" rel="noopener noreferrer">1</a><a aria-label="Play Claude Haiku 5.5 in Claude Code 2.1.314, build 2" href="games/haiku-r2/index.html" target="_blank" rel="noopener noreferrer">2</a><a aria-label="Play Claude Haiku 5.5 in Claude Code 2.1.314, build 3" href="games/haiku-r3/index.html" target="_blank" rel="noopener noreferrer">3</a><a aria-label="Play Claude Haiku 5.5 in Claude Code 2.1.314, build 4" href="games/haiku-r4/index.html" target="_blank" rel="noopener noreferrer">4</a><a aria-label="Play Claude Haiku 5.5 in Claude Code 2.1.314, build 5" href="games/haiku-r5/index.html" target="_blank" rel="noopener noreferrer">5</a><a class="trace" aria-label="Read haiku trace" href="traces/haiku.json">Trace</a></div>
+      </li>
+    </ul>
+    <p class="small">These are the original game programs. Browser storage restrictions can interrupt a few builds. Some games use sound and save preferences on this device.</p>
+  </section>
+  <footer><a href="https://github.com/boracode-org/gebeta">Source &amp; method ↗</a><a href="traces/index.json">Trace checksums ↗</a></footer>
+</main>
+</body>
+</html>

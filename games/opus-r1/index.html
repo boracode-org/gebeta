@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Gebeta · ገበጣ</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Gebeta board"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header id="hud">
+  <div class="bar">
+    <div class="brand"><span class="title-en">Gebeta</span><span class="title-am" lang="am">ገበጣ</span></div>
+    <div id="turn" class="turn" aria-live="polite">Your turn</div>
+    <nav class="ctrls">
+      <button id="levelBtn" class="btn level" aria-haspopup="true"><span class="vs">vs</span> <span id="levelName">Neighbour</span></button>
+      <button id="muteBtn" class="btn" aria-pressed="false">Sound on</button>
+      <button id="voiceBtn" class="btn" aria-pressed="false">Voice off</button>
+      <button id="newBtn" class="btn">New<span class="wide"> game</span></button>
+      <button id="learnBtn" class="btn">Learn</button>
+      <button id="watchBtn" class="btn">Watch</button>
+      <button id="helpBtn" class="btn" aria-label="How to play">Rules</button>
+    </nav>
+  </div>
+  <div class="tibeb" aria-hidden="true"></div>
+</header>
+
+<div id="caption" class="caption" aria-live="polite"><span id="captionText">Welcome to the table. Your pits glow when it is your turn.</span></div>
+
+<section id="titleCard" class="title-card">
+  <h1><span class="title-en">Gebeta</span> <span class="title-am" lang="am">ገበጣ</span></h1>
+  <p class="sub">The sowing game of Ethiopia and Eritrea</p>
+  <p class="hint">Tap one of your glowing pits to begin, or press Learn for a short lesson.</p>
+</section>
+
+<div id="demoBadge" class="demo-badge" hidden>Watching: the computer plays both sides, near and far. Tap anywhere to play.</div>
+
+<section id="tutorial" class="tutorial" hidden role="dialog" aria-label="Lesson">
+  <div class="tut-head"><span id="tutStep" class="tut-step">Lesson 1 of 4</span><span id="tutTitle" class="tut-title"></span></div>
+  <p id="tutText" class="tut-text" aria-live="polite"></p>
+  <p id="tutHint" class="tut-hint" aria-live="assertive" hidden></p>
+  <div class="tut-btns">
+    <button id="tutBack" class="btn">Back</button>
+    <button id="tutRetry" class="btn" hidden>Try again</button>
+    <button id="tutSkip" class="btn">Skip</button>
+    <button id="tutNext" class="btn primary" hidden>Next</button>
+  </div>
+</section>
+<div id="tutMarks" aria-hidden="true"></div>
+
+<div id="levelMenu" class="panel menu" hidden role="dialog" aria-label="Choose your opponent">
+  <h2>Choose your opponent</h2>
+  <div id="levelList"></div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<div id="endCard" class="panel end-card" hidden role="dialog">
+  <h2 id="endTitle">Game over</h2>
+  <p id="endScore" class="score"></p>
+  <p id="endOpp" class="opp"></p>
+  <p id="endStats" class="stats"></p>
+  <p id="endNote" class="note"></p>
+  <p class="code-row">Challenge code <code id="endCode" class="code"></code></p>
+  <div class="end-btns">
+    <button id="copyBtn" class="btn">Copy</button>
+    <button id="imageBtn" class="btn">Save image</button>
+    <button id="againBtn" class="btn primary">Play again</button>
+  </div>
+  <p id="copyStatus" class="copy-status" aria-live="polite" hidden></p>
+  <textarea id="shareText" class="share-text" readonly rows="3" hidden aria-label="Share text"></textarea>
+</div>
+
+<div id="help" class="panel help" hidden role="dialog" aria-label="How to play">
+  <h2>How to play</h2>
+  <ul>
+    <li>Every pit starts with 3 seeds. Your row is the near one; you move first.</li>
+    <li>Pick one of your pits. Its seeds are sown one by one, anticlockwise.</li>
+    <li>If the last seed lands in a pit that already had seeds, lift the next pit's seeds and keep sowing: a relay. If that next pit is empty, the turn ends.</li>
+    <li>If the last seed lands in an empty pit, you capture every seed in the pit after it.</li>
+    <li>When a row is empty, the other player takes all the seeds left on the board. The bigger store wins.</li>
+  </ul>
+  <form id="codeForm" class="code-form">
+    <label for="codeInput">Have a challenge code?</label>
+    <div class="code-line">
+      <input id="codeInput" type="text" placeholder="GEBETA-12345-elder" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button id="codeGo" class="btn" type="submit">Play it</button>
+    </div>
+    <p id="codeErr" class="code-err" hidden>That code doesn't look right. It reads like GEBETA-12345-elder.</p>
+  </form>
+  <div class="help-btns">
+    <button id="helpLearn" class="btn">Learn by playing</button>
+    <button id="helpClose" class="btn primary">Back to the board</button>
+  </div>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

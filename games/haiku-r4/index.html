@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Gebeta · ገበጣ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage" aria-label="Gebeta board"></div>
+<div id="labels" aria-hidden="true"></div>
+
+<header id="hud">
+  <div class="band" aria-hidden="true"></div>
+  <div class="title-row">
+    <h1><span class="latin">Gebeta</span> <span class="am">ገበጣ</span></h1>
+    <div class="tools">
+      <button id="voice" type="button" aria-pressed="false" title="Spoken commentary">Voice off</button>
+      <button id="mute" type="button" aria-pressed="false" title="Sound on or off">Sound on</button>
+    </div>
+  </div>
+  <div class="row">
+    <div id="levels" role="radiogroup" aria-label="Computer level"></div>
+    <p id="level-line" class="line"></p>
+  </div>
+  <div class="row status">
+    <span id="turn">Your turn</span>
+    <span class="spacer"></span>
+    <div class="tool-group plain-only">
+      <button id="learn" type="button">Learn</button>
+      <button id="watch" type="button">Watch</button>
+      <button id="code-open" type="button">Challenge</button>
+      <button id="new" type="button">New game</button>
+    </div>
+    <div class="tool-group lesson-only">
+      <button id="lesson-back" type="button">Back</button>
+      <button id="lesson-skip" type="button">Skip</button>
+      <button id="lesson-next" type="button" hidden>Next</button>
+    </div>
+  </div>
+</header>
+
+<div id="caption" role="status" aria-live="polite"></div>
+
+<section id="code-panel" class="card" hidden aria-labelledby="code-title">
+  <h2 id="code-title">Challenge code</h2>
+  <p>Enter a code such as GEBETA-1234-elder to play that exact game.</p>
+  <form id="code-form">
+    <input id="code-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="GEBETA-…" aria-label="Challenge code">
+    <button type="submit">Play this game</button>
+  </form>
+  <p id="code-msg" role="alert"></p>
+  <button id="code-close" type="button">Close</button>
+</section>
+
+<section id="end" class="card" hidden aria-labelledby="end-title">
+  <h2 id="end-title">Game over</h2>
+  <p id="end-score"></p>
+  <p id="end-opponent"></p>
+  <p id="end-stats"></p>
+  <p id="end-symbols" class="symbols" aria-label="Game summary"></p>
+  <p id="end-code"></p>
+  <div class="share-row">
+    <button id="copy" type="button">Copy</button>
+    <button id="save" type="button">Save image</button>
+    <button id="again" type="button">Play again</button>
+  </div>
+  <textarea id="share-text" readonly rows="4" aria-label="Share text" hidden></textarea>
+  <p id="share-msg" role="status"></p>
+</section>
+
+<div class="band bottom" aria-hidden="true"></div>
+
+<script src="rules.js"></script>
+<script src="audio.js"></script>
+<script src="share.js"></script>
+<script src="tutorial.js"></script>
+<script src="scene.js" type="module"></script>
+<script src="commentary.js"></script>
+<script src="main.js" type="module"></script>
+</body>
+</html>

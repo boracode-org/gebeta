@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#3a2415">
+<meta name="description" content="Gebeta — the 2x6 Ethiopian sowing game.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Gebeta — ገበጣ</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="scene"></div>
+
+  <div id="labels" aria-hidden="true"></div>
+
+  <header id="title-bar">
+    <div id="title-left">
+      <span class="latin">Gebeta</span>
+      <span class="amharic">ገበጣ</span>
+    </div>
+    <div id="commentary" role="status" aria-live="polite">Sow a pit to begin.</div>
+    <nav id="hud-controls">
+      <button id="mute-btn" type="button" aria-pressed="false">Sound off</button>
+      <button id="voice-btn" type="button" aria-pressed="false">Voice off</button>
+      <button id="restart-btn" type="button">New game</button>
+    </nav>
+  </header>
+
+  <div id="end-card" role="dialog" aria-modal="true" aria-label="Game over" class="hidden">
+    <div class="end-card-inner">
+      <div class="end-tibeb" aria-hidden="true"></div>
+      <h2 id="end-card-title">You win</h2>
+      <p id="end-card-score">You 0 — 0 Computer</p>
+      <p id="end-card-opponent">Computer — Neighbour</p>
+      <p id="end-card-stats">Captures 0 — Relays 0</p>
+      <p id="end-card-code" class="end-card-code">GEBETA-2026-neighbour</p>
+      <div class="end-card-buttons">
+        <button id="end-card-btn" type="button">Play again</button>
+        <button id="end-card-copy" type="button" class="end-card-secondary">Copy</button>
+        <button id="end-card-save" type="button" class="end-card-secondary">Save image</button>
+      </div>
+      <textarea id="end-card-fallback" class="end-card-fallback hidden" readonly aria-label="Share text"></textarea>
+      <p id="end-card-copy-msg" class="end-card-msg" role="status" aria-live="polite"></p>
+      <div class="end-tibeb" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div id="tutorial-caption" class="hidden" aria-live="polite"></div>
+  <div id="tutorial-panel" class="hidden" aria-live="polite">
+    <div class="tutorial-panel-inner">
+      <div class="tutorial-panel-head">
+        <span id="tutorial-step">Lesson 1 of 4</span>
+        <span id="tutorial-title">Your first move</span>
+      </div>
+      <div class="tutorial-panel-buttons">
+        <button id="tutorial-back" type="button">Back</button>
+        <button id="tutorial-skip" type="button">Skip</button>
+        <button id="tutorial-next" type="button">Next</button>
+      </div>
+    </div>
+  </div>
+  <div id="attract-caption" class="hidden" aria-live="polite">The computer plays both sides — you can watch the game play itself. Tap the board to take over.</div>
+
+  <div id="title-screen">
+    <div id="title-band" class="tibeb-band" aria-hidden="true"></div>
+    <div class="title-inner">
+      <p class="eyebrow">The Ethiopian sowing game</p>
+      <h1>Gebeta</h1>
+      <p class="amharic">ገበጣ</p>
+      <div class="title-buttons">
+        <button id="play-btn" type="button">Play</button>
+        <button id="learn-btn" type="button" class="secondary-btn">Learn</button>
+        <button id="watch-btn" type="button" class="secondary-btn">Watch</button>
+      </div>
+      <div id="difficulty-bar" role="group" aria-label="Difficulty"></div>
+      <form id="challenge-form" class="challenge-form" autocomplete="off">
+        <label for="challenge-input">Challenge code</label>
+        <div class="challenge-row">
+          <input id="challenge-input" name="challenge" type="text" placeholder="GEBETA-2026-neighbour" autocapitalize="off" spellcheck="false" inputmode="text" />
+          <button id="challenge-btn" type="submit">Enter</button>
+        </div>
+        <p id="challenge-msg" class="challenge-msg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="how">Pick one of your pits and sow it. If the last seed lands where the pit was empty, you capture the seeds in the next pit. If a row empties, the other player takes every seed on the board. Larger store wins.</p>
+      <p class="tip">Use the sound and voice buttons to tune the game. Tap the board to start.</p>
+    </div>
+    <div id="title-band2" class="tibeb-band" aria-hidden="true"></div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

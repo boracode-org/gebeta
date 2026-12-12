@@ -1,0 +1,441 @@
+{
+  "arm": "sonnet",
+  "first_playable_s": [
+    726,
+    1209
+  ],
+  "phases": {
+    "phase1": {
+      "api_retry_events": 0,
+      "compactions": 0,
+      "grade": {
+        "checks": {
+          "ai_answers_within_3s": true,
+          "ai_pits_not_clickable": true,
+          "attract_mode_plays": true,
+          "canvas_not_blank": true,
+          "click_equals_play": true,
+          "commentary_events": true,
+          "difficulty_levels": true,
+          "display_matches_end": true,
+          "display_matches_state": true,
+          "fits_390_viewport": true,
+          "fps_30": false,
+          "known_positions": true,
+          "loads_without_errors": true,
+          "no_console_errors": true,
+          "random_game_ends": true,
+          "seed_total_conserved": true,
+          "strong_ai_beats_random": true,
+          "tap_targets_44px": true
+        },
+        "demo_fps": 20,
+        "of": 18,
+        "score": 17
+      },
+      "non_json_lines": 1,
+      "operations": {
+        "shell": 10,
+        "write": 4
+      },
+      "permission_denials": 0,
+      "retry_after_compaction": null,
+      "snapshot_s": 60,
+      "time_limit_s": 3600,
+      "timed_out": false,
+      "tokens": {
+        "basis": "model_usage",
+        "cache_write": 232168,
+        "cached_input": 1035541,
+        "input": 1267743,
+        "output": 107371
+      },
+      "tool_errors": 2,
+      "tool_results": 14,
+      "turns": [
+        {
+          "at_ms": 2906,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 1
+        },
+        {
+          "at_ms": 5763,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 2
+        },
+        {
+          "at_ms": 294646,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 3
+        },
+        {
+          "at_ms": 297071,
+          "stop": null,
+          "tools": [
+            "write"
+          ],
+          "turn": 4
+        },
+        {
+          "at_ms": 327855,
+          "stop": null,
+          "tools": [
+            "write"
+          ],
+          "turn": 5
+        },
+        {
+          "at_ms": 353579,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 6
+        },
+        {
+          "at_ms": 363055,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 7
+        },
+        {
+          "at_ms": 420313,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 8
+        },
+        {
+          "at_ms": 653763,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 9
+        },
+        {
+          "at_ms": 657328,
+          "stop": null,
+          "tools": [
+            "write"
+          ],
+          "turn": 10
+        },
+        {
+          "at_ms": 685215,
+          "stop": null,
+          "tools": [],
+          "turn": 11
+        },
+        {
+          "at_ms": 1078473,
+          "stop": null,
+          "tools": [
+            "write"
+          ],
+          "turn": 12
+        },
+        {
+          "at_ms": 1212674,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 13
+        },
+        {
+          "at_ms": 1218193,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 14
+        },
+        {
+          "at_ms": 1228463,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 15
+        },
+        {
+          "at_ms": 1247007,
+          "stop": null,
+          "tools": [],
+          "turn": 16
+        }
+      ],
+      "wall_s": 1248.2
+    },
+    "phase2": {
+      "api_retry_events": 0,
+      "compactions": 0,
+      "grade": {
+        "checks": {
+          "ai_answers_within_3s": true,
+          "ai_pits_not_clickable": true,
+          "attract_mode_plays": true,
+          "canvas_not_blank": true,
+          "click_equals_play": true,
+          "commentary_events": true,
+          "difficulty_levels": true,
+          "display_matches_end": true,
+          "display_matches_state": true,
+          "fits_390_viewport": true,
+          "fps_30": false,
+          "known_positions": true,
+          "loads_without_errors": true,
+          "no_console_errors": true,
+          "random_game_ends": true,
+          "seed_total_conserved": true,
+          "strong_ai_beats_random": true,
+          "tap_targets_44px": true
+        },
+        "demo_fps": 20,
+        "of": 18,
+        "score": 17
+      },
+      "non_json_lines": 1,
+      "operations": {
+        "read": 1,
+        "shell": 10
+      },
+      "permission_denials": 0,
+      "retry_after_compaction": null,
+      "snapshot_s": 60,
+      "time_limit_s": 1200,
+      "timed_out": false,
+      "tokens": {
+        "basis": "model_usage",
+        "cache_write": 83057,
+        "cached_input": 600983,
+        "input": 684062,
+        "output": 37293
+      },
+      "tool_errors": 0,
+      "tool_results": 11,
+      "turns": [
+        {
+          "at_ms": 3347,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 1
+        },
+        {
+          "at_ms": 6406,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 2
+        },
+        {
+          "at_ms": 7756,
+          "stop": null,
+          "tools": [
+            "shell",
+            "read"
+          ],
+          "turn": 3
+        },
+        {
+          "at_ms": 107139,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 4
+        },
+        {
+          "at_ms": 113051,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 5
+        },
+        {
+          "at_ms": 179953,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 6
+        },
+        {
+          "at_ms": 187179,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 7
+        },
+        {
+          "at_ms": 198032,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 8
+        },
+        {
+          "at_ms": 202576,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 9
+        },
+        {
+          "at_ms": 234941,
+          "stop": null,
+          "tools": [
+            "shell"
+          ],
+          "turn": 10
+        },
+        {
+          "at_ms": 280603,
+          "stop": null,
+          "tools": [],
+          "turn": 11
+        }
+      ],
+      "wall_s": 281.7
+    }
+  },
+  "polish": {
+    "api_retry_events": 0,
+    "compactions": 0,
+    "grade": {
+      "checks": {
+        "ai_answers_within_3s": true,
+        "ai_pits_not_clickable": true,
+        "attract_mode_plays": true,
+        "canvas_not_blank": true,
+        "click_equals_play": true,
+        "commentary_events": true,
+        "difficulty_levels": true,
+        "display_matches_end": true,
+        "display_matches_state": true,
+        "fits_390_viewport": true,
+        "fps_30": false,
+        "known_positions": true,
+        "loads_without_errors": true,
+        "no_console_errors": true,
+        "random_game_ends": true,
+        "seed_total_conserved": true,
+        "strong_ai_beats_random": true,
+        "tap_targets_44px": true
+      },
+      "demo_fps": 20,
+      "of": 18,
+      "score": 17
+    },
+    "non_json_lines": 1,
+    "operations": {
+      "shell": 7
+    },
+    "permission_denials": 0,
+    "retry_after_compaction": null,
+    "snapshot_s": 60,
+    "time_limit_s": 600,
+    "timed_out": false,
+    "tokens": {
+      "basis": "model_usage",
+      "cache_write": 13659,
+      "cached_input": 155274,
+      "input": 168949,
+      "output": 2120
+    },
+    "tool_errors": 0,
+    "tool_results": 7,
+    "turns": [
+      {
+        "at_ms": 3064,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 1
+      },
+      {
+        "at_ms": 5804,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 2
+      },
+      {
+        "at_ms": 7985,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 3
+      },
+      {
+        "at_ms": 11524,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 4
+      },
+      {
+        "at_ms": 15037,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 5
+      },
+      {
+        "at_ms": 17995,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 6
+      },
+      {
+        "at_ms": 21412,
+        "stop": null,
+        "tools": [
+          "shell"
+        ],
+        "turn": 7
+      },
+      {
+        "at_ms": 25801,
+        "stop": null,
+        "tools": [],
+        "turn": 8
+      }
+    ],
+    "wall_s": 25.6
+  },
+  "run": 1,
+  "schema": "shootout-trace-v1",
+  "settings": {
+    "harness": "Claude Code 2.1.314",
+    "inference": "subscription",
+    "model": "Claude Sonnet 5.5"
+  }
+}

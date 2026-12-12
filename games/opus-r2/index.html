@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Gebeta · ገበጣ</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="title-mode">
+<canvas id="view" aria-label="Gebeta board"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header id="top">
+  <div id="brand"><span class="latin">Gebeta</span><span class="ge" lang="am">ገበጣ</span></div>
+  <div id="scores">
+    <div class="chip" id="chip0"><span class="who">You</span><span class="n">0</span></div>
+    <div id="turn">Your turn</div>
+    <div class="chip" id="chip1"><span class="who">Neighbour</span><span class="n">0</span></div>
+  </div>
+  <nav id="tools">
+    <button id="btnLevel" class="tool level" aria-haspopup="true"><span class="lab">Level</span> <b id="levelName">Neighbour</b></button>
+    <button id="btnSound" class="tool icon" aria-label="Sound on" title="Sound"></button>
+    <button id="btnVoice" class="tool icon" aria-label="Spoken commentary off" title="Spoken commentary"></button>
+    <button id="btnRules" class="tool icon" aria-label="How to play" title="How to play"></button>
+    <button id="btnNew" class="tool icon" aria-label="New game" title="New game"></button>
+  </nav>
+  <div class="tibeb" aria-hidden="true"></div>
+</header>
+
+<div id="demoBadge" hidden>Demo: the computer is playing both sides. Tap anywhere to play.</div>
+<div id="toast" role="status"></div>
+
+<footer id="bottom">
+  <div id="caption" aria-live="polite"><div id="capPrev"></div><div id="capNow"></div></div>
+  <div id="hint"></div>
+  <section id="intro">
+    <p class="tag">The sowing game of Ethiopia and Eritrea. Tap one of your glowing pits to begin.</p>
+    <div class="row">
+      <button id="btnPlay" class="big">Play</button>
+      <button id="btnLearn" class="big ghost">Learn</button>
+      <button id="btnDemo" class="big ghost">Watch</button>
+      <button id="btnHow" class="big ghost">Rules</button>
+    </div>
+    <button id="btnCode" class="link">Have a challenge code?</button>
+  </section>
+  <section id="tutorial" hidden aria-live="polite">
+    <div class="tut-head">
+      <span id="tutStep">Lesson 1 of 4</span>
+      <b id="tutTitle"></b>
+      <button id="tutExit" class="tut-x" aria-label="Leave the tutorial" title="Leave the tutorial">✕</button>
+    </div>
+    <p id="tutText"></p>
+    <p id="tutHint"></p>
+    <div class="row">
+      <button id="tutBack" class="big ghost">Back</button>
+      <button id="tutSkip" class="big ghost">Skip</button>
+      <button id="tutNext" class="big" hidden>Next</button>
+    </div>
+  </section>
+</footer>
+
+<div id="tutMark" hidden aria-hidden="true"><span></span></div>
+
+<div id="levelMenu" class="pop" hidden role="menu"></div>
+
+<div id="endCard" class="modal" hidden>
+  <div class="card end">
+    <h2 id="endTitle">You win!</h2>
+    <p id="endScore"></p>
+    <p id="endOpp" class="sub"></p>
+    <p id="endStats" class="sub"></p>
+    <p id="endEmoji"></p>
+    <div class="codebox"><span>Challenge code</span><b id="endCode"></b></div>
+    <div class="row">
+      <button id="btnCopy" class="big ghost">Copy</button>
+      <button id="btnSaveImg" class="big ghost">Save image</button>
+    </div>
+    <div id="shareFallback" hidden>
+      <p class="sub">Copying was blocked. Select this text and copy it:</p>
+      <textarea id="shareText" readonly rows="3"></textarea>
+    </div>
+    <div class="row">
+      <button id="btnAgain" class="big">Play again</button>
+      <button id="btnEndLevel" class="big ghost">Change level</button>
+    </div>
+  </div>
+</div>
+
+<div id="codeBox" class="modal" hidden>
+  <div class="card">
+    <h2>Play a challenge</h2>
+    <p class="sub">A code replays the same game: same seed, same level, so the computer plays the same way.</p>
+    <input id="codeInput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"
+      placeholder="GEBETA-123456-elder" aria-label="Challenge code">
+    <p id="codeErr" class="sub"></p>
+    <div class="row">
+      <button id="btnCodeGo" class="big">Play</button>
+      <button id="btnCodeCancel" class="big ghost">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="rules" class="modal" hidden>
+  <div class="card text">
+    <h2>How to play</h2>
+    <p>Each player owns the six pits on their side. You own the near row. Every pit starts with three seeds.</p>
+    <p>On your turn, lift all the seeds from one of your pits and sow them one by one into the following pits,
+      anticlockwise, round both rows.</p>
+    <p><b>Relay:</b> if your last seed lands in a pit that already had seeds, lift the seeds of the next pit
+      and keep sowing. If that next pit is empty, your turn ends.</p>
+    <p><b>Capture:</b> if your last seed lands in an empty pit, you take every seed in the pit after it
+      into your basket.</p>
+    <p>When one side's row is empty, the game ends and the other player takes every seed still on the board.
+      The fuller basket wins.</p>
+    <div class="row"><button id="btnRulesClose" class="big">Got it</button></div>
+  </div>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
