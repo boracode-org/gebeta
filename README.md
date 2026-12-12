@@ -1,6 +1,6 @@
 # Gebeta · Would You Ship It? 01
 
-[Play both games](https://boracode-org.github.io/gebeta/) · [Game A](https://boracode-org.github.io/gebeta/games/q4pi-r1/index.html) · [Game B](https://boracode-org.github.io/gebeta/games/q4cc-r1/index.html) · [Trace index](traces/index.json)
+[Watch the episode and read the test bench](https://boracode.ai/blog/gebeta) · [Play both games](https://boracode-org.github.io/gebeta/) · [Game A](https://boracode-org.github.io/gebeta/games/q4pi-r1/index.html) · [Game B](https://boracode-org.github.io/gebeta/games/q4cc-r1/index.html) · [Trace index](traces/index.json)
 
 Play a move, cover the number beside a pit and count the stones. Which board would you send to a friend?
 
